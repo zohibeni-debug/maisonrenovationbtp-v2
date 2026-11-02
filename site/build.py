@@ -194,6 +194,7 @@ def org_schema():
         "logo": URL + "/assets/logo.png",
         "telephone": B["phone_e164"],
         "email": B["email"],
+        "description": "Artisan façadier, couvreur et charpentier à Mitry-Mory (77) : ravalement de façade, enduit, peinture, isolation par l'extérieur, couverture, charpente et zinguerie, dans un rayon de 50 km.",
         "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": B["street"], "postalCode": B["postcode"],
                     "addressLocality": B["city"], "addressRegion": "Île-de-France", "addressCountry": "FR"},
@@ -321,16 +322,16 @@ def footer(cls=""):
   <div class="wrap ft-grid">
     <div class="ft-id">
       <a href="/" aria-label="{esc(B['name'])}, accueil"><img class="ft-logo" src="/assets/logo-light.svg" width="220" height="135" alt="Artisan Druart, couverture et ravalement"></a>
-      <p>Façadier et couvreur à Mitry-Mory. Ravalement, enduit, peinture, meulière, isolation par l'extérieur et toiture, dans un rayon de 50 km.</p>
+      <p>Façadier, couvreur et charpentier à Mitry-Mory. Ravalement, enduit, peinture, meulière, isolation par l'extérieur et toiture, dans un rayon de 50 km.</p>
       <address>
         <p>{ICONS['pin']}<span>{esc(B['street'])}<br>{B['postcode']} {B['city']}</span></p>
         <p>{ICONS['tel']}<span><a href="tel:{B['phone_e164']}">{B['phone']}</a> ou <a href="tel:{B['phone2_e164']}">{B['phone2']}</a>, 7 j/7</span></p>
         <p>{ICONS['mail']}<span><a href="mailto:{B['email']}">{B['email']}</a></span></p>
       </address>
     </div>
-    <nav class="ft-nav" aria-label="Façade"><h2>Façade</h2><ul>{fac}</ul></nav>
-    <nav class="ft-nav" aria-label="Toiture et conseils"><h2>Toiture</h2><ul>{toi}</ul><h2>Conseils</h2><ul>{gui}<li><a href="/conseils/">Tous les conseils</a></li></ul><h2>Entreprise</h2><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-    <nav class="ft-nav" aria-label="Zones d'intervention"><h2>Zones</h2><ul>{zon}<li><a href="/zones-intervention/">Toutes les communes</a></li></ul></nav>
+    <nav class="ft-nav" aria-label="Façade"><p class="ft-h">Façade</p><ul>{fac}</ul></nav>
+    <nav class="ft-nav" aria-label="Toiture et conseils"><p class="ft-h">Toiture</p><ul>{toi}</ul><p class="ft-h">Conseils</p><ul>{gui}<li><a href="/conseils/">Tous les conseils</a></li></ul><p class="ft-h">Entreprise</p><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+    <nav class="ft-nav" aria-label="Zones d'intervention"><p class="ft-h">Zones</p><ul>{zon}<li><a href="/zones-intervention/">Toutes les communes</a></li></ul></nav>
   </div>
   <div class="wrap ft-legal">
     <p>© {date.today().year} {esc(B['name'])}</p>
@@ -651,7 +652,7 @@ def build_home():
 <div class="wrap hero-grid">
 <div class="hero-brand">
 {LG.svg("stacked", "light", animated=True, cls="hero-logo", title="Artisan Druart, couverture et ravalement", uid="hl")}
-<h1 id="hero-t">Ravalement de façade à Mitry-Mory et dans un rayon de 50 km</h1>
+<h1 id="hero-t">Ravalement de façade et couverture à Mitry-Mory, dans un rayon de 50 km</h1>
 <p class="lead">Nettoyage, enduit, peinture, fissures, meulière et isolation par l'extérieur. La toiture et les gouttières reprises sur le même échafaudage.</p>
 <div class="cta-row">{tel_btn()}<span class="rate"><strong>{B['google_rating']}</strong><span><span class="stars" aria-hidden="true">★★★★★</span> {B['google_count']} avis Google</span></span></div>
 </div>
@@ -673,7 +674,7 @@ def build_home():
 <section class="sec sec-sable" aria-labelledby="postes-t">
 <div class="wrap split">
 <div class="split-h">
-<h2 id="postes-t">Nos travaux de façade, poste par poste</h2>
+<h2 id="postes-t">Nos travaux de façade à Mitry-Mory, poste par poste</h2>
 <p>Comme sur nos devis : chaque travail a sa ligne et son prix au mètre carré. Les fourchettes sont indicatives, le prix ferme est fixé après la visite.</p>
 <p><a class="more" href="/prix-ravalement-facade/">Estimer le budget de ma façade</a></p>
 </div>
@@ -691,8 +692,8 @@ def build_home():
 <section class="sec sec-roof" aria-labelledby="toit-t">
 <div class="wrap roof-grid">
 <div class="roof-txt">
-<h2 id="toit-t">La toiture, pendant que l'échafaudage est en place</h2>
-<p>La couverture est notre seconde activité. L'échafaudage monté pour la façade donne accès aux gouttières, aux rives et au bas de pente : on change une descente, on refait un solin ou on démousse le toit sans remonter de matériel. Urgences fuite ou tuiles envolées : 7 jours sur 7.</p>
+<h2 id="toit-t">Couvreur à Mitry-Mory : la toiture en même temps que la façade</h2>
+<p>Couvreur et charpentier, c'est notre seconde activité. L'échafaudage monté pour la façade donne accès aux gouttières, aux rives et au bas de pente : on change une descente, on refait un solin ou on démousse le toit sans remonter de matériel. Urgences fuite ou tuiles envolées : 7 jours sur 7.</p>
 <ul class="roof-list">{toit}</ul>
 <p class="small">Projet de toiture seule ? Voir notre site de couvreur, <a href="{B['sister_url']}" rel="noopener">artisandruart.fr</a>.</p>
 </div>
@@ -702,7 +703,7 @@ def build_home():
 
 <section class="sec" aria-labelledby="conf-t">
 <div class="wrap">
-<div class="sec-head"><h2 id="conf-t">Ce sur quoi vous pouvez compter</h2><p>Une entreprise locale, joignable, assurée, et des devis que l'on peut comparer ligne par ligne.</p></div>
+<div class="sec-head"><h2 id="conf-t">Un artisan de Mitry-Mory noté {B['google_rating']}/5 sur Google</h2><p>Une entreprise locale, joignable, assurée, et des devis que l'on peut comparer ligne par ligne.</p></div>
 <dl class="stats">
 <div><dt>{B['google_rating']}/5</dt><dd><strong>Note Google</strong>{B['google_count']} avis clients, et {B['mappy_rating']} sur Mappy</dd></div>
 <div><dt>48 h</dt><dd><strong>Devis détaillé</strong>après une visite gratuite, chaque poste chiffré</dd></div>
@@ -717,7 +718,7 @@ def build_home():
 <section class="sec sec-sable" aria-labelledby="zones-t">
 <div class="wrap zones-grid">
 <div class="zones-txt">
-<h2 id="zones-t">73 communes à moins de 50 km</h2>
+<h2 id="zones-t">Ravalement de façade dans 73 communes autour de Mitry-Mory</h2>
 <p>De Compans, à 3,5 km, à Coulommiers, à 40 km : nous intervenons en Seine-et-Marne, en Seine-Saint-Denis, dans le Val-d'Oise, sur les bords de Marne du Val-de-Marne et dans le sud de l'Oise.</p>
 {zones_block()}
 <p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p>
@@ -725,14 +726,14 @@ def build_home():
 <div class="zones-map">{art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
 </div>
 </section>
-{faq_html(C.HOME_FAQ)}
+{faq_html(C.HOME_FAQ, title="Questions fréquentes sur le ravalement de façade")}
 <section class="sec sec-tight" aria-labelledby="cta-t"><div class="wrap">
 <div class="cta-band"><div><h2 id="cta-t">Votre façade mérite mieux qu'un coup de peinture</h2><p>Visite gratuite, diagnostic franc, devis détaillé sous 48 heures.</p></div>
 <div class="cta-row">{tel_btn()}<a class="btn btn-ghost" href="#devis"><span>Demander un devis</span></a></div></div>
 </div></section>
 """
     page("/", "Ravalement de façade Mitry-Mory (77) | Artisan Druart",
-         "Ravalement de façade à Mitry-Mory et 50 km autour : nettoyage, enduit, peinture, fissures, meulière, isolation par l'extérieur, toiture. Devis gratuit sous 48 h.",
+         "Façadier et couvreur à Mitry-Mory (77) : ravalement, enduit, peinture, fissures, meulière, isolation, toiture et charpente à 50 km. Devis gratuit sous 48 h.",
          body, schema=[faq_schema(C.HOME_FAQ)], priority="1.0", cls="p-home",
          extra_head=head_extra)
 
@@ -768,19 +769,25 @@ def build_service(s):
 <div class="aside-col">{aside_card(price_label(s['slug']))}
 <nav class="related" aria-label="Prestations liées"><h2>À voir aussi</h2><ul>{''.join(related)}</ul></nav></div>
 </div>
-{faq_html(s['faq'])}
+{faq_html(s['faq'], title=s['name'] + ' : questions fréquentes')}
 <section class="sec sec-near" aria-labelledby="near-t"><div class="wrap">
 <h2 id="near-t">{esc(s['name'])} autour de Mitry-Mory</h2>
 <p>Nous intervenons dans 73 communes à moins de 50 km. Les plus proches :</p>
 {commune_chips(near_communes(16))}
 <p><a class="more" href="/zones-intervention/">Toutes les communes</a></p>
 </div></section>
-{form_section(type_default=_type_for(s['slug']))}
+{form_section(title=_devis_title(s['name']), type_default=_type_for(s['slug']))}
 """
     sch = [service_schema(s)]
     if s["faq"]:
         sch.append(faq_schema(s["faq"]))
     page(path, s["title"], s["desc"], body, crumbs=crumbs, schema=sch, current=s["slug"], priority="0.9", cls="p-service")
+
+
+def _devis_title(name):
+    low = name[0].lower() + name[1:]
+    art = "d'" if low[0] in "aeiouyéèh" else "de "
+    return f"Votre devis {art}{low} à Mitry-Mory et alentours"
 
 
 def _type_for(slug):
@@ -813,7 +820,7 @@ def build_guide(g):
 <nav class="related" aria-label="Autres guides"><h2>Autres guides</h2><ul>{others}</ul><h2>Prestations</h2><ul>{svc}</ul></nav></div>
 </div>
 {faq_html(g['faq'])}
-{form_section()}
+{form_section(title='Devis gratuit de ravalement à Mitry-Mory et alentours')}
 """
     page(path, g["title"], g["desc"], body, crumbs=[("Conseils", "/conseils/"), (g["name"], path)],
          schema=[article_schema(g, path), faq_schema(g["faq"])], current=g["slug"], priority="0.8", cls="p-guide")
@@ -825,7 +832,7 @@ def build_conseils():
         cards.append(f'<li class="gc"><a href="/{g["slug"]}/">{tile_or_photo(g["tile"], "c" + str(i), "", "(min-width: 900px) 30vw, 100vw")}<span class="gc-t">{esc(g["name"])}</span><span class="gc-d">{esc(g["desc"])}</span></a></li>')
     svc = "".join(f'<li><a href="/{s["slug"]}/"><span>{esc(s["name"])}</span><small>{esc(SHORT[s["slug"]])}</small></a></li>' for s in SV.SERVICES)
     body = f"""
-<section class="ph ph-plain"><div class="wrap narrow"><h1>Conseils pour votre ravalement</h1><p class="lead">{esc(G.CONSEILS_INTRO)}</p></div></section>
+<section class="ph ph-plain"><div class="wrap narrow"><h1>Conseils pour votre ravalement de façade en Seine-et-Marne</h1><p class="lead">{esc(G.CONSEILS_INTRO)}</p></div></section>
 <section class="sec sec-tight"><div class="wrap"><ul class="guide-cards">{''.join(cards)}</ul></div></section>
 <section class="sec" aria-labelledby="fiches-t"><div class="wrap split">
 <div class="split-h"><h2 id="fiches-t">Nos fiches travaux</h2><p>Chaque prestation a sa page : quand la choisir, comment on la réalise, ce qu'elle coûte et les questions qu'on nous pose le plus souvent.</p></div>
@@ -833,7 +840,7 @@ def build_conseils():
 {faq_html(C.HOME_FAQ[2:5], "Questions courantes")}
 {form_section()}
 """
-    page("/conseils/", "Conseils ravalement de façade : prix, démarches, couleurs",
+    page("/conseils/", "Conseils ravalement de façade (77) : prix, démarches, couleurs",
          "Guides pour préparer un ravalement de façade : prix au m², déclaration préalable, choix de la couleur, et fiches de chaque travail de façade et de toiture.",
          body, crumbs=[("Conseils", "/conseils/")], current="conseils", priority="0.7", cls="p-hub")
 
@@ -941,19 +948,19 @@ def build_commune(c):
 <p>{budget_p}</p>
 <p><a class="more" href="/prix-ravalement-facade/">Estimer le budget de votre façade</a></p></section>
 <section class="art-sec" aria-labelledby="demarches"><h2 id="demarches">Démarches avant un ravalement {esc(a)}</h2>{''.join(demarches)}</section>
-<section class="art-sec" aria-labelledby="toit"><h2 id="toit">Et la toiture ?</h2>
+<section class="art-sec" aria-labelledby="toit"><h2 id="toit">Couvreur {esc(a)} : la toiture aussi</h2>
 <p>{toit_p}</p></section>
 </article>
 <div class="aside-col">{aside_card(head=f"Devis gratuit {a}")}</div>
 </div>
-{faq_html(faq)}
+{faq_html(faq, title=f"Questions fréquentes sur le ravalement {esc(a)}")}
 <section class="sec sec-near" aria-labelledby="near-t"><div class="wrap">
 <h2 id="near-t">Nous intervenons aussi près {esc(de)}</h2>
 <p>{near_p}</p>
 {neigh_html}
 <p><a class="more" href="/zones-intervention/">Les 73 communes de notre zone</a></p>
 </div></section>
-{form_section(commune=name)}
+{form_section(commune=name, title=f"Devis gratuit de ravalement {esc(a)}")}
 """
     title = f"Ravalement de façade {a} ({cp}) | Artisan Druart"
     if len(title) > 62:
@@ -968,7 +975,7 @@ ABOUT_FAQ = [
     ("Où êtes-vous installés ?",
      "Au 13 rue Paul Vaillant Couturier, à Mitry-Mory (77290). Nous intervenons dans un rayon de 50 km : Seine-et-Marne, Seine-Saint-Denis, Val-d'Oise, bords de Marne du Val-de-Marne et sud de l'Oise."),
     ("Faites-vous aussi la toiture ?",
-     "Oui, c'est notre seconde activité : couverture, démoussage, zinguerie et gouttières. Pour un projet de toiture seule, vous pouvez aussi consulter notre site de couvreur, artisandruart.fr."),
+     "Oui, c'est notre seconde activité : couverture, charpente, démoussage, zinguerie et gouttières. Pour un projet de toiture seule, vous pouvez aussi consulter notre site de couvreur, artisandruart.fr."),
     ("Êtes-vous assurés ?",
      "Oui, en responsabilité civile professionnelle et en garantie décennale. L'attestation d'assurance décennale est jointe à chaque devis."),
     ("Comment vous joindre ?",
@@ -989,7 +996,7 @@ def build_about():
 <section class="ph">
 <div class="wrap ph-grid">
 <div class="ph-txt">
-<h1>Qui sommes-nous ?</h1>
+<h1>Qui sommes-nous ? Artisan Druart, façadier et couvreur à Mitry-Mory</h1>
 <p class="lead">Artisan Druart, c'est une entreprise de façade et de couverture installée à Mitry-Mory, en Seine-et-Marne. Nous remettons en état les façades et les toitures des maisons du nord-est francilien, dans un rayon de 50 km.</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div>
 <dl class="facts">
@@ -1006,7 +1013,7 @@ def build_about():
 <article class="art">
 <section class="art-sec" aria-labelledby="qui"><h2 id="qui">Une entreprise artisanale de Mitry-Mory</h2>
 <p>Nous sommes installés au {esc(B['street'])}, à Mitry-Mory. C'est de là que nous partons chaque matin vers les chantiers de la Goële, de la Plaine de France, de l'est de la Seine-Saint-Denis, de la vallée de la Marne, de l'est du Val-d'Oise et du sud de l'Oise.</p>
-<p>Notre métier principal, c'est la façade : nettoyage, enduit, peinture, traitement des fissures, meulière, isolation par l'extérieur et bardage. La couverture est notre seconde activité, et les deux se complètent. Quand l'échafaudage est monté pour la façade, nous en profitons pour vérifier la toiture et reprendre les gouttières.</p>
+<p>Notre métier principal, c'est la façade : nettoyage, enduit, peinture, traitement des fissures, meulière, isolation par l'extérieur et bardage. La couverture et la charpente sont notre seconde activité, et elles complètent la façade. Quand l'échafaudage est monté pour la façade, nous en profitons pour vérifier la toiture et reprendre les gouttières.</p>
 {gerant}
 <p>Le site <a href="/">maisonrenovationbtp.fr</a> est consacré à la façade. Pour la toiture seule, retrouvez-nous sur <a href="{B['sister_url']}" rel="noopener">artisandruart.fr</a>.</p></section>
 <section class="art-sec" aria-labelledby="facon"><h2 id="facon">Notre façon de travailler</h2>
@@ -1026,10 +1033,10 @@ def build_about():
 <section class="art-sec" aria-labelledby="produits"><h2 id="produits">Les produits que nous utilisons</h2>
 <p>Nous travaillons avec des fabricants reconnus d'enduits, de peintures et de systèmes d'isolation, et nous suivons leurs règles de pose : temps de séchage, conditions météo et épaisseurs.</p>
 <div class="brands brands-art"><ul class="brand-list">{brands}</ul></div></section>
-<section class="art-sec" aria-labelledby="metiers"><h2 id="metiers">Nos métiers</h2>
+<section class="art-sec" aria-labelledby="metiers"><h2 id="metiers">Nos métiers : façade, couverture et charpente</h2>
 {devis_list([s['slug'] for s in SV.FACADE])}
-<p class="small" style="margin-top:1rem">Et en toiture : <a href="/couverture-toiture/">couverture</a>, <a href="/demoussage-toiture/">démoussage</a>, <a href="/zinguerie-gouttieres/">zinguerie et gouttières</a>.</p></section>
-<section class="art-sec" aria-labelledby="ou"><h2 id="ou">Où nous intervenons</h2>
+<p class="small" style="margin-top:1rem">Et en toiture : <a href="/couverture-toiture/">couverture et charpente</a>, <a href="/demoussage-toiture/">démoussage</a>, <a href="/zinguerie-gouttieres/">zinguerie et gouttières</a>.</p></section>
+<section class="art-sec" aria-labelledby="ou"><h2 id="ou">Où nous intervenons : Mitry-Mory et 50 km autour</h2>
 <p>Dans 73 communes à moins de 50 km de Mitry-Mory, de Compans à Coulommiers.</p>
 <div class="zones-map">{art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
 <p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p></section>
@@ -1037,7 +1044,7 @@ def build_about():
 <div class="aside-col">{aside_card(head="Parlons de votre façade")}</div>
 </div>
 {faq_html(ABOUT_FAQ)}
-{form_section()}
+{form_section(title="Devis gratuit à Mitry-Mory et alentours")}
 """
     sch = [{"@context": "https://schema.org", "@type": "AboutPage", "url": URL + path, "name": "Qui sommes-nous ? Artisan Druart",
             "about": {"@id": ORG_ID}, "inLanguage": "fr-FR"}, faq_schema(ABOUT_FAQ)]
@@ -1050,7 +1057,7 @@ def build_contact():
     maps = "https://www.google.com/maps/search/?api=1&query=" + "Artisan+Druart+Maison+Renovation+13+rue+Paul+Vaillant+Couturier+77290+Mitry-Mory"
     body = f"""
 <section class="ph ph-plain"><div class="wrap ph-grid">
-<div class="ph-txt"><h1>Contact et devis gratuit</h1>
+<div class="ph-txt"><h1>Contact et devis gratuit à Mitry-Mory</h1>
 <p class="lead">Appelez-nous ou décrivez votre projet dans le formulaire : nous vous rappelons pour convenir d'une visite, puis vous recevez un devis détaillé sous 48 heures.</p></div>
 <div class="contact-card">
 <p class="cc-l">Téléphone, 7 j/7</p>
@@ -1062,7 +1069,7 @@ def build_contact():
 </div></section>
 {form_section(title="Votre demande de devis")}
 """
-    page("/contact/", "Contact et devis gratuit | Artisan Druart, Mitry-Mory",
+    page("/contact/", "Contact et devis gratuit à Mitry-Mory (77) | Artisan Druart",
          "Contactez Artisan Druart, façadier et couvreur à Mitry-Mory : 06 20 14 69 91 ou 06 51 28 34 89, 7 j/7. Demande de devis gratuit en ligne, réponse sous 48 h.",
          body, crumbs=[("Contact", "/contact/")], current="contact", priority="0.7", cls="p-contact",
          schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": URL + "/contact/", "about": {"@id": ORG_ID}}])
