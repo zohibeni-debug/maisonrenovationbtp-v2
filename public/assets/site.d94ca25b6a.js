@@ -61,6 +61,34 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Fenêtre d'avis Google : affichée après quelques secondes ou un peu de défilement, fermée pour 30 jours
+  var rv = $("[data-review]");
+  if (rv) {
+    var KEY = "mrb-avis-google", DAY = 864e5, until = 0;
+    try { until = parseInt(window.localStorage.getItem(KEY) || "0", 10) || 0; } catch (e) {}
+    var hide = function (days) {
+      rv.classList.remove("show");
+      window.setTimeout(function () { rv.hidden = true; }, 350);
+      try { window.localStorage.setItem(KEY, String(Date.now() + days * DAY)); } catch (e) {}
+    };
+    if (until < Date.now()) {
+      var shown = false;
+      var reveal = function () {
+        if (shown) return;
+        shown = true;
+        window.removeEventListener("scroll", onDeep);
+        rv.hidden = false;
+        window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { rv.classList.add("show"); }); });
+      };
+      var onDeep = function () { if ((window.scrollY || window.pageYOffset) > 900) reveal(); };
+      window.setTimeout(reveal, 6000);
+      window.addEventListener("scroll", onDeep, { passive: true });
+      $("[data-review-close]", rv).addEventListener("click", function () { hide(30); });
+      $("[data-review-go]", rv).addEventListener("click", function () { hide(365); });
+      rv.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(30); });
+    }
+  }
+
   // Vidéo de fond : chargée seulement si l'utilisateur accepte les animations et n'économise pas ses données
   var vid = $("[data-hero-video]");
   if (vid) {

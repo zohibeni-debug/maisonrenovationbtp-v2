@@ -24,6 +24,7 @@ BUSINESS = {
     "sister_url": "https://artisandruart.fr/",
     "google_rating": "5,0",
     "google_count": 73,
+    "google_review_url": "https://g.page/r/CavVWlsAJ5WoECE/review",
     "mappy_rating": "5/5",
 }
 

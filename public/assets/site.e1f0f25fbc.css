@@ -555,6 +555,28 @@ html:not(.js) .sw-list { display: none; }
   .ft { padding-bottom: 104px; }
 }
 
+/* Fenêtre d'avis Google */
+.rv { position: fixed; left: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 39; width: min(360px, calc(100vw - 40px)); display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: 1rem 2.6rem 1rem 1rem; background: #fff; color: var(--encre); border: 1px solid var(--ligne); border-radius: 18px; box-shadow: 0 24px 50px -18px rgba(29,28,26,.45); opacity: 0; transform: translateY(18px); transition: opacity .35s ease, transform .35s ease; }
+.rv[hidden] { display: none; }
+.rv.show { opacity: 1; transform: none; }
+.rv-g { width: 44px; height: 44px; }
+.rv-txt p { margin: 0; }
+.rv-note { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .95rem; }
+.rv-note strong { font-size: 1.15rem; font-stretch: 112%; }
+.rv-stars { color: #f6b400; letter-spacing: .05em; }
+.rv-note span:last-child { color: #555; font-size: .85rem; }
+.rv-q { margin-top: .25rem !important; font-size: .9rem; line-height: 1.35; color: #3d3b38; }
+.rv-btn { display: inline-flex; align-items: center; margin-top: .7rem; padding: .5rem 1rem; border-radius: 999px; background: #1a73e8; color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
+.rv-btn:hover, .rv-btn:focus-visible { background: #1558b0; color: #fff; }
+.rv-x { position: absolute; top: .45rem; right: .45rem; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #555; cursor: pointer; }
+.rv-x:hover, .rv-x:focus-visible { background: #f1efec; color: var(--encre); }
+@media (max-width: 760px) {
+  .rv { left: 10px; right: 10px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); padding: .8rem 2.4rem .8rem .8rem; gap: .7rem; }
+  .rv-g { width: 36px; height: 36px; }
+  .rv-q { font-size: .85rem; }
+}
+@media print { .rv { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .ticker-in { transform: none; }

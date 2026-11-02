@@ -338,6 +338,15 @@ def footer(cls=""):
     <p><a href="/mentions-legales/">Mentions légales</a> <a href="/contact/">Contact</a> <a href="{B['sister_url']}" rel="noopener">Notre site toiture</a> <a href="https://allositeweb.com/" rel="noopener">Site réalisé par ALLOSITEWEB</a></p>
   </div>
 </footer>
+<aside class="rv" aria-label="Avis Google" data-review hidden>
+<img class="rv-g" src="/assets/google-g.png" width="44" height="44" alt="Google" loading="lazy" decoding="async">
+<div class="rv-txt">
+<p class="rv-note"><strong>{B['google_rating']}</strong> <span class="rv-stars" aria-hidden="true">★★★★★</span> <span>{B['google_count']} avis Google</span></p>
+<p class="rv-q">Nous avons travaillé chez vous ? Votre avis compte pour nous.</p>
+<a class="rv-btn" href="{B['google_review_url']}" target="_blank" rel="noopener" data-review-go>Laisser un avis</a>
+</div>
+<button type="button" class="rv-x" aria-label="Fermer la fenêtre d'avis" data-review-close><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+</aside>
 <div class="callbar" data-callbar>{tel_btn('btn btn-primary', 'Appeler')}<a class="btn btn-ghost" href="{'/contact/#devis' if cls in ('p-legal', 'p-404') else '#devis'}"><span>Devis gratuit</span></a></div>"""
 
 
@@ -1160,10 +1169,10 @@ def copy_assets():
     legacy = os.path.join(SITE, "legacy-out")
     if os.path.isdir(legacy):
         shutil.copytree(legacy, PUBLIC, dirs_exist_ok=True)
-    for f in ("og-image.jpg", "icon-512.png", "icon-192.png", "apple-touch-icon.png", "favicon.ico", "logo.png", "logo-artisan-druart-2ea109d7.png"):
+    for f in ("og-image.jpg", "icon-512.png", "icon-192.png", "apple-touch-icon.png", "favicon.ico", "logo.png", "logo-artisan-druart-2ea109d7.png", "google-g.png"):
         p = os.path.join(SITE, "brand", f)
         if os.path.exists(p):
-            dest = f"/assets/{f}" if f.startswith(("og-", "icon-", "logo")) else f"/{f}"
+            dest = f"/assets/{f}" if f.startswith(("og-", "icon-", "logo", "google-")) else f"/{f}"
             write(dest, open(p, "rb").read(), binary=True)
 
 
