@@ -1,4 +1,4 @@
-/* Artisan Druart : menu, diagnostic de façade, estimateur, nuancier, avant/après et formulaire de devis. */
+/* Maison Rénovation BTP : menu, diagnostic de façade, estimateur, nuancier, avant/après et formulaire de devis. */
 (function () {
   "use strict";
 
@@ -24,7 +24,7 @@
   }
   if (header && toggle) {
     toggle.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
-    window.matchMedia("(min-width: 1100px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+    window.matchMedia("(min-width: 1180px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
   // Sous-menus : un seul ouvert, fermeture au clic extérieur et avec Échap

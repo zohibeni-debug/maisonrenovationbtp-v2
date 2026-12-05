@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Générateur du site maisonrenovationbtp.fr (Artisan Druart, Maison Rénovation).
+"""Générateur du site maisonrenovationbtp.fr (Maison Rénovation BTP).
 
 Usage : python3 site/build.py
 Produit le dossier public/ : pages HTML complètes, plan du site, robots, redirections, en-têtes.
@@ -188,7 +188,7 @@ def org_schema():
         "@type": ["GeneralContractor", "RoofingContractor"],
         "@id": ORG_ID,
         "name": B["name"],
-        "alternateName": [B["gbp"], B["short"]],
+        "alternateName": ["Maison Rénovation", "maisonrenovationbtp.fr"],
         "url": URL + "/",
         "image": URL + "/assets/og-image.jpg",
         "logo": URL + "/assets/logo.png",
@@ -202,7 +202,6 @@ def org_schema():
         + [{"@type": "City", "name": c["name"]} for c in CM.COMMUNES],
         "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone_e164"], "contactType": "customer service", "areaServed": "FR", "availableLanguage": "fr"},
                          {"@type": "ContactPoint", "telephone": B["phone2_e164"], "contactType": "customer service", "areaServed": "FR", "availableLanguage": "fr"}],
-        "sameAs": [B["sister_url"]],
         "knowsAbout": [s["name"] for s in SV.SERVICES],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Travaux de façade et de toiture",
                             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{URL}/{s['slug']}/"}} for s in SV.SERVICES]},
@@ -263,18 +262,18 @@ def devis_btn(cls="btn btn-ghost", label="Demander un devis gratuit", href="#dev
 
 
 def brand_html():
-    return ('<img class="lg-full lg-dark" src="/assets/logo-h.svg" width="300" height="46" alt="Artisan Druart, couverture et ravalement">'
-            '<img class="lg-full lg-light" src="/assets/logo-h-light.svg" width="300" height="46" alt="Artisan Druart, couverture et ravalement">'
-            '<img class="lg-mark lg-dark" src="/assets/logo-mark.svg" width="101" height="44" alt="Artisan Druart">'
-            '<img class="lg-mark lg-light" src="/assets/logo-mark-light.svg" width="101" height="44" alt="Artisan Druart">')
+    return ('<img class="lg-full lg-dark" src="/assets/logo-h.svg" width="340" height="46" alt="Maison Rénovation BTP, couverture et ravalement">'
+            '<img class="lg-full lg-light" src="/assets/logo-h-light.svg" width="340" height="46" alt="Maison Rénovation BTP, couverture et ravalement">'
+            '<img class="lg-mark lg-dark" src="/assets/logo-mark.svg" width="101" height="44" alt="Maison Rénovation BTP">'
+            '<img class="lg-mark lg-light" src="/assets/logo-mark-light.svg" width="101" height="44" alt="Maison Rénovation BTP">')
 
 
 def brand_html_old():
     if has_photo("logo"):
         m = PHOTOS["logo"]
         ss = ", ".join(f"/assets/img/logo-{w}.webp {w}w" for w in m["sizes"])
-        return f'<img class="logo" src="/assets/img/logo-{m["sizes"][0]}.webp" srcset="{ss}" sizes="240px" width="{m["w"]}" height="{m["h"]}" alt="Artisan Druart, ravalement et couverture">'
-    return f'{MARK}<span class="wm"><span class="wm-a">Artisan Druart</span><span class="wm-b">Maison Rénovation</span></span>'
+        return f'<img class="logo" src="/assets/img/logo-{m["sizes"][0]}.webp" srcset="{ss}" sizes="240px" width="{m["w"]}" height="{m["h"]}" alt="Maison Rénovation BTP, ravalement et couverture">'
+    return f'{MARK}<span class="wm"><span class="wm-a">Maison Rénovation</span><span class="wm-b">BTP</span></span>'
 
 
 def header(current):
@@ -321,7 +320,7 @@ def footer(cls=""):
     return f"""<footer class="ft">
   <div class="wrap ft-grid">
     <div class="ft-id">
-      <a href="/" aria-label="{esc(B['name'])}, accueil"><img class="ft-logo" src="/assets/logo-light.svg" width="220" height="135" alt="Artisan Druart, couverture et ravalement"></a>
+      <a href="/" aria-label="{esc(B['name'])}, accueil"><img class="ft-logo" src="/assets/logo-light.svg" width="220" height="135" alt="Maison Rénovation BTP, couverture et ravalement"></a>
       <p>Façadier, couvreur et charpentier à Mitry-Mory. Ravalement, enduit, peinture, meulière, isolation par l'extérieur et toiture, dans un rayon de 50 km.</p>
       <address>
         <p>{ICONS['pin']}<span>{esc(B['street'])}<br>{B['postcode']} {B['city']}</span></p>
@@ -335,14 +334,14 @@ def footer(cls=""):
   </div>
   <div class="wrap ft-legal">
     <p>© {date.today().year} {esc(B['name'])}</p>
-    <p><a href="/mentions-legales/">Mentions légales</a> <a href="/contact/">Contact</a> <a href="{B['sister_url']}" rel="noopener">Notre site toiture</a> <a href="https://allositeweb.com/" rel="noopener">Site réalisé par ALLOSITEWEB</a></p>
+    <p><a href="/mentions-legales/">Mentions légales</a> <a href="/contact/">Contact</a> <a href="https://allositeweb.com/" rel="noopener">Site réalisé par ALLOSITEWEB</a></p>
   </div>
 </footer>
 <aside class="rv" aria-label="Avis Google" data-review hidden>
 <img class="rv-g" src="/assets/google-g.png" width="44" height="44" alt="Google" loading="lazy" decoding="async">
 <div class="rv-txt">
-<p class="rv-note"><strong>{B['google_rating']}</strong> <span class="rv-stars" aria-hidden="true">★★★★★</span> <span>{B['google_count']} avis Google</span></p>
-<p class="rv-q">Nous avons travaillé chez vous ? Votre avis compte pour nous.</p>
+<p class="rv-note"><strong>Votre avis sur Google</strong></p>
+<p class="rv-q">Nous avons travaillé chez vous ? Partagez votre expérience, elle aide vos voisins à nous trouver.</p>
 <a class="rv-btn" href="{B['google_review_url']}" target="_blank" rel="noopener" data-review-go>Laisser un avis</a>
 </div>
 <button type="button" class="rv-x" aria-label="Fermer la fenêtre d'avis" data-review-close><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
@@ -558,7 +557,7 @@ def aside_card(price=None, label="Votre devis", head=None):
 </ul>
 {tel_btn('btn btn-primary', B['phone'])}
 <a class="btn btn-ghost" href="#devis"><span>Demander un devis</span></a>
-<p class="ac-rate"><strong>{B['google_rating']}/5</strong> sur Google, {B['google_count']} avis</p>
+
 </aside>"""
 
 
@@ -660,10 +659,10 @@ def build_home():
 <div class="hero-media" aria-hidden="true">{video}</div>
 <div class="wrap hero-grid">
 <div class="hero-brand">
-{LG.svg("stacked", "light", animated=True, cls="hero-logo", title="Artisan Druart, couverture et ravalement", uid="hl")}
+{LG.svg("stacked", "light", animated=True, cls="hero-logo", title="Maison Rénovation BTP, couverture et ravalement", uid="hl")}
 <h1 id="hero-t">Ravalement de façade et couverture à Mitry-Mory, dans un rayon de 50 km</h1>
 <p class="lead">Nettoyage, enduit, peinture, fissures, meulière et isolation par l'extérieur. La toiture et les gouttières reprises sur le même échafaudage.</p>
-<div class="cta-row">{tel_btn()}<span class="rate"><strong>{B['google_rating']}</strong><span><span class="stars" aria-hidden="true">★★★★★</span> {B['google_count']} avis Google</span></span></div>
+<div class="cta-row">{tel_btn()}</div>
 </div>
 <div class="hero-card" id="devis">
 <h2>Votre devis gratuit</h2>
@@ -704,7 +703,7 @@ def build_home():
 <h2 id="toit-t">Couvreur à Mitry-Mory : la toiture en même temps que la façade</h2>
 <p>Couvreur et charpentier, c'est notre seconde activité. L'échafaudage monté pour la façade donne accès aux gouttières, aux rives et au bas de pente : on change une descente, on refait un solin ou on démousse le toit sans remonter de matériel. Urgences fuite ou tuiles envolées : 7 jours sur 7.</p>
 <ul class="roof-list">{toit}</ul>
-<p class="small">Projet de toiture seule ? Voir notre site de couvreur, <a href="{B['sister_url']}" rel="noopener">artisandruart.fr</a>.</p>
+<p class="small">Projet de toiture seule ? Voir notre page <a href="/couverture-toiture/">couverture et charpente</a>.</p>
 </div>
 <div class="roof-vis">{roof_vis}</div>
 </div>
@@ -712,9 +711,9 @@ def build_home():
 
 <section class="sec" aria-labelledby="conf-t">
 <div class="wrap">
-<div class="sec-head"><h2 id="conf-t">Un artisan de Mitry-Mory noté {B['google_rating']}/5 sur Google</h2><p>Une entreprise locale, joignable, assurée, et des devis que l'on peut comparer ligne par ligne.</p></div>
+<div class="sec-head"><h2 id="conf-t">Un artisan de Mitry-Mory sur qui compter</h2><p>Une entreprise locale, joignable, assurée, et des devis que l'on peut comparer ligne par ligne.</p></div>
 <dl class="stats">
-<div><dt>{B['google_rating']}/5</dt><dd><strong>Note Google</strong>{B['google_count']} avis clients, et {B['mappy_rating']} sur Mappy</dd></div>
+<div><dt>50 km</dt><dd><strong>Zone d'intervention</strong>73 communes autour de Mitry-Mory</dd></div>
 <div><dt>48 h</dt><dd><strong>Devis détaillé</strong>après une visite gratuite, chaque poste chiffré</dd></div>
 <div><dt>10 ans</dt><dd><strong>Garantie décennale</strong>attestation jointe à chaque devis</dd></div>
 <div><dt>7 j/7</dt><dd><strong>Joignables</strong>au {B['phone']}, y compris pour une urgence toiture</dd></div>
@@ -741,7 +740,7 @@ def build_home():
 <div class="cta-row">{tel_btn()}<a class="btn btn-ghost" href="#devis"><span>Demander un devis</span></a></div></div>
 </div></section>
 """
-    page("/", "Ravalement de façade Mitry-Mory (77) | Artisan Druart",
+    page("/", "Ravalement de façade Mitry-Mory (77) | Maison Rénovation BTP",
          "Façadier et couvreur à Mitry-Mory (77) : ravalement, enduit, peinture, fissures, meulière, isolation, toiture et charpente à 50 km. Devis gratuit sous 48 h.",
          body, schema=[faq_schema(C.HOME_FAQ)], priority="1.0", cls="p-home",
          extra_head=head_extra)
@@ -865,7 +864,7 @@ def build_zones():
 {form_section()}
 """
     page("/zones-intervention/", "Zones d'intervention : ravalement autour de Mitry-Mory",
-         "Les 73 communes où Artisan Druart réalise ravalements de façade et travaux de toiture, à moins de 50 km de Mitry-Mory : 77, 93, 95, 94 et sud de l'Oise.",
+         "Les 73 communes où Maison Rénovation BTP réalise ravalements de façade et travaux de toiture, à moins de 50 km de Mitry-Mory : 77, 93, 95, 94 et sud de l'Oise.",
          body, crumbs=[("Zones d'intervention", "/zones-intervention/")], current="zones-intervention", priority="0.8", cls="p-zones")
 
 
@@ -916,7 +915,7 @@ def build_commune(c):
     V = lambda key, opts: opts[pick(c["slug"] + key, len(opts))]
     E = esc
     lead = V("lead", [
-        f"Artisan Druart rénove les façades des maisons {E(de)} ({cp}) : nettoyage, enduit, peinture, fissures, meulière et isolation par l'extérieur. {E(name)} se trouve à {dist} km {dirp} de Mitry-Mory, où nous sommes installés.",
+        f"Maison Rénovation BTP rénove les façades des maisons {E(de)} ({cp}) : nettoyage, enduit, peinture, fissures, meulière et isolation par l'extérieur. {E(name)} se trouve à {dist} km {dirp} de Mitry-Mory, où nous sommes installés.",
         f"Façadier installé à Mitry-Mory, à {dist} km {dirp}, nous réalisons {E(a)} ({cp}) le nettoyage, la réparation et le ravalement complet des façades de maisons, de la visite gratuite à la réception du chantier.",
         f"Nettoyage, enduit, peinture, traitement des fissures, meulière, isolation : nous intervenons {E(a)} ({cp}), à {dist} km de notre base de Mitry-Mory, avec un devis détaillé sous 48 heures.",
     ])
@@ -971,7 +970,7 @@ def build_commune(c):
 </div></section>
 {form_section(commune=name, title=f"Devis gratuit de ravalement {esc(a)}")}
 """
-    title = f"Ravalement de façade {a} ({cp}) | Artisan Druart"
+    title = f"Ravalement de façade {a} ({cp}) | Maison Rénovation BTP"
     if len(title) > 62:
         title = f"Ravalement de façade {a} ({cp})"
     desc = f"Ravalement de façade {a} ({cp}) : nettoyage, enduit, peinture, fissures, meulière, isolation. Artisan à {dist} km, devis gratuit sous 48 h."
@@ -984,7 +983,7 @@ ABOUT_FAQ = [
     ("Où êtes-vous installés ?",
      "Au 13 rue Paul Vaillant Couturier, à Mitry-Mory (77290). Nous intervenons dans un rayon de 50 km : Seine-et-Marne, Seine-Saint-Denis, Val-d'Oise, bords de Marne du Val-de-Marne et sud de l'Oise."),
     ("Faites-vous aussi la toiture ?",
-     "Oui, c'est notre seconde activité : couverture, charpente, démoussage, zinguerie et gouttières. Pour un projet de toiture seule, vous pouvez aussi consulter notre site de couvreur, artisandruart.fr."),
+     "Oui, c'est notre seconde activité : couverture, charpente, démoussage, zinguerie et gouttières."),
     ("Êtes-vous assurés ?",
      "Oui, en responsabilité civile professionnelle et en garantie décennale. L'attestation d'assurance décennale est jointe à chaque devis."),
     ("Comment vous joindre ?",
@@ -1005,14 +1004,14 @@ def build_about():
 <section class="ph">
 <div class="wrap ph-grid">
 <div class="ph-txt">
-<h1>Qui sommes-nous ? Artisan Druart, façadier et couvreur à Mitry-Mory</h1>
-<p class="lead">Artisan Druart, c'est une entreprise de façade et de couverture installée à Mitry-Mory, en Seine-et-Marne. Nous remettons en état les façades et les toitures des maisons du nord-est francilien, dans un rayon de 50 km.</p>
+<h1>Qui sommes-nous ? Maison Rénovation BTP, façadier et couvreur à Mitry-Mory</h1>
+<p class="lead">Maison Rénovation BTP, c'est une entreprise de façade et de couverture installée à Mitry-Mory, en Seine-et-Marne. Nous remettons en état les façades et les toitures des maisons du nord-est francilien, dans un rayon de 50 km.</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div>
 <dl class="facts">
 <div><dt>Siège</dt><dd>Mitry-Mory (77290)</dd></div>
 <div><dt>Activités</dt><dd>Façade et toiture</dd></div>
 <div><dt>Zone</dt><dd>50 km, 73 communes</dd></div>
-<div><dt>Avis Google</dt><dd>{B['google_rating']}/5, {B['google_count']} avis</dd></div>
+<div><dt>Devis</dt><dd>Gratuit, sous 48 h</dd></div>
 </dl>
 </div>
 {photo}
@@ -1023,8 +1022,7 @@ def build_about():
 <section class="art-sec" aria-labelledby="qui"><h2 id="qui">Une entreprise artisanale de Mitry-Mory</h2>
 <p>Nous sommes installés au {esc(B['street'])}, à Mitry-Mory. C'est de là que nous partons chaque matin vers les chantiers de la Goële, de la Plaine de France, de l'est de la Seine-Saint-Denis, de la vallée de la Marne, de l'est du Val-d'Oise et du sud de l'Oise.</p>
 <p>Notre métier principal, c'est la façade : nettoyage, enduit, peinture, traitement des fissures, meulière, isolation par l'extérieur et bardage. La couverture et la charpente sont notre seconde activité, et elles complètent la façade. Quand l'échafaudage est monté pour la façade, nous en profitons pour vérifier la toiture et reprendre les gouttières.</p>
-{gerant}
-<p>Le site <a href="/">maisonrenovationbtp.fr</a> est consacré à la façade. Pour la toiture seule, retrouvez-nous sur <a href="{B['sister_url']}" rel="noopener">artisandruart.fr</a>.</p></section>
+{gerant}</section>
 <section class="art-sec" aria-labelledby="facon"><h2 id="facon">Notre façon de travailler</h2>
 <ol class="steps steps-about">
 <li><h3>Diagnostiquer avant de proposer</h3><p>Nous sondons l'enduit, mesurons les fissures et regardons de quoi le mur est fait. C'est le support qui décide du traitement : de la chaux sur la meulière, jamais de ciment ni de peinture fermée.</p></li>
@@ -1036,7 +1034,6 @@ def build_about():
 <ul>
 <li><strong>Garantie décennale</strong> et responsabilité civile professionnelle. L'attestation est jointe à chaque devis.</li>
 <li><strong>Visite et devis gratuits</strong>, sans engagement.</li>
-<li><strong>Des clients satisfaits</strong> : une note de {B['google_rating']}/5 sur Google ({B['google_count']} avis) et de {B['mappy_rating']} sur Mappy.</li>
 <li><strong>Les démarches préparées avec vous</strong> : pièces techniques de la déclaration préalable et demande d'occupation du trottoir si l'échafaudage le nécessite.</li>
 </ul></section>
 <section class="art-sec" aria-labelledby="produits"><h2 id="produits">Les produits que nous utilisons</h2>
@@ -1055,15 +1052,15 @@ def build_about():
 {faq_html(ABOUT_FAQ)}
 {form_section(title="Devis gratuit à Mitry-Mory et alentours")}
 """
-    sch = [{"@context": "https://schema.org", "@type": "AboutPage", "url": URL + path, "name": "Qui sommes-nous ? Artisan Druart",
+    sch = [{"@context": "https://schema.org", "@type": "AboutPage", "url": URL + path, "name": "Qui sommes-nous ? Maison Rénovation BTP",
             "about": {"@id": ORG_ID}, "inLanguage": "fr-FR"}, faq_schema(ABOUT_FAQ)]
-    page(path, "Qui sommes-nous ? Artisan Druart, façadier à Mitry-Mory",
-         "Artisan Druart, entreprise de façade et de couverture à Mitry-Mory (77) : notre façon de travailler, nos garanties, nos produits et notre zone d'intervention.",
+    page(path, "Qui sommes-nous ? Maison Rénovation BTP, Mitry-Mory",
+         "Maison Rénovation BTP, entreprise de façade et de couverture à Mitry-Mory (77) : notre façon de travailler, nos garanties, nos produits et notre zone d'intervention.",
          body, crumbs=[("Qui sommes-nous", path)], schema=sch, current="qui-sommes-nous", priority="0.7", cls="p-about")
 
 
 def build_contact():
-    maps = "https://www.google.com/maps/search/?api=1&query=" + "Artisan+Druart+Maison+Renovation+13+rue+Paul+Vaillant+Couturier+77290+Mitry-Mory"
+    maps = "https://www.google.com/maps/search/?api=1&query=" + "Maison+Renovation+BTP+13+rue+Paul+Vaillant+Couturier+77290+Mitry-Mory"
     body = f"""
 <section class="ph ph-plain"><div class="wrap ph-grid">
 <div class="ph-txt"><h1>Contact et devis gratuit à Mitry-Mory</h1>
@@ -1078,8 +1075,8 @@ def build_contact():
 </div></section>
 {form_section(title="Votre demande de devis")}
 """
-    page("/contact/", "Contact et devis gratuit à Mitry-Mory (77) | Artisan Druart",
-         "Contactez Artisan Druart, façadier et couvreur à Mitry-Mory : 06 20 14 69 91 ou 06 51 28 34 89, 7 j/7. Demande de devis gratuit en ligne, réponse sous 48 h.",
+    page("/contact/", "Contact et devis gratuit à Mitry-Mory | Maison Rénovation BTP",
+         "Contactez Maison Rénovation BTP, façadier et couvreur à Mitry-Mory : 06 20 14 69 91 ou 06 51 28 34 89, 7 j/7. Demande de devis gratuit en ligne, réponse sous 48 h.",
          body, crumbs=[("Contact", "/contact/")], current="contact", priority="0.7", cls="p-contact",
          schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": URL + "/contact/", "about": {"@id": ORG_ID}}])
 
@@ -1113,7 +1110,7 @@ def build_legal():
 <h2>Cookies</h2><p>Ce site ne dépose aucun cookie de mesure d'audience ni de publicité. Les polices de caractères sont hébergées sur le site lui-même.</p>
 <h2>Crédits</h2><p>Polices Big Shoulders Display et Hanken Grotesk (licence SIL Open Font License). Illustrations et cartes : ALLOSITEWEB. Données communales : INSEE et Etalab (découpage administratif), GeoNames.</p>
 </div></section>"""
-    page("/mentions-legales/", "Mentions légales | Artisan Druart", "Mentions légales et données personnelles du site maisonrenovationbtp.fr.",
+    page("/mentions-legales/", "Mentions légales | Maison Rénovation BTP", "Mentions légales et données personnelles du site maisonrenovationbtp.fr.",
          body, crumbs=[("Mentions légales", "/mentions-legales/")], robots="noindex,follow", cls="p-legal")
 
 
@@ -1125,7 +1122,7 @@ def build_404():
 <li><a href="/prix-ravalement-facade/"><span>Prix d'un ravalement</span></a></li><li><a href="/couverture-toiture/"><span>Toiture</span></a></li>
 <li><a href="/zones-intervention/"><span>Zones d'intervention</span></a></li><li><a href="/contact/"><span>Contact</span></a></li></ul>
 <div class="cta-row">{tel_btn()}</div></div></section>"""
-    page("/404.html", "Page introuvable | Artisan Druart", "Cette page n'existe pas.", body, robots="noindex,follow", cls="p-404")
+    page("/404.html", "Page introuvable | Maison Rénovation BTP", "Cette page n'existe pas.", body, robots="noindex,follow", cls="p-404")
 
 
 # ---------------------------------------------------------------------------
@@ -1169,7 +1166,7 @@ def copy_assets():
     legacy = os.path.join(SITE, "legacy-out")
     if os.path.isdir(legacy):
         shutil.copytree(legacy, PUBLIC, dirs_exist_ok=True)
-    for f in ("og-image.jpg", "icon-512.png", "icon-192.png", "apple-touch-icon.png", "favicon.ico", "logo.png", "logo-artisan-druart-2ea109d7.png", "google-g.png"):
+    for f in ("og-image.jpg", "icon-512.png", "icon-192.png", "apple-touch-icon.png", "favicon.ico", "logo.png", "google-g.png"):
         p = os.path.join(SITE, "brand", f)
         if os.path.exists(p):
             dest = f"/assets/{f}" if f.startswith(("og-", "icon-", "logo", "google-")) else f"/{f}"
@@ -1217,7 +1214,7 @@ https://:version.:project.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 """
     write("/_headers", hd)
-    man = {"name": B["name"], "short_name": "Artisan Druart", "start_url": "/", "display": "browser", "background_color": "#eeece8",
+    man = {"name": B["name"], "short_name": "Maison Rénovation", "start_url": "/", "display": "browser", "background_color": "#eeece8",
            "theme_color": "#806d61", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
     write("/site.webmanifest", json.dumps(man, ensure_ascii=False, indent=1))
     ll = [f"# {B['name']}", "",

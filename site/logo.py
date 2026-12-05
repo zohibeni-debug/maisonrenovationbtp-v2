@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Logo Artisan Druart en SVG, reconstruit à partir du tracé vectoriel (logo_parts.json).
+"""Logo Maison Rénovation BTP en SVG : pictogramme du logo d'origine et nom en tracés (logo_parts.json, tools/logo_nom.py).
 
 Variantes :
   - stacked    : logo complet (pictogramme, nom, « Couverture - Ravalement »)
@@ -17,11 +17,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "logo_parts.json"), encoding="utf-8"))
 COLORS = {"color": {"dark": "#1d1c1a", "taupe": "#9d7d68"}, "light": {"dark": "#ffffff", "taupe": "#c3a28b"}}
 MARK = ["roof", "base", "arc", "window", "roller_d", "roller_t"]
-NAME = ["artisan", "druart"]
+NAME = ["nom_a", "nom_b"]
+HNAME = ["h_l1", "h_l2a", "h_l2b"]
 TAG = ["tagline_t", "tagline_d", "lines"]
 # Boîtes (en pixels de l'image d'origine)
 MARK_BOX = (49, 338, 1113, 801)
-NAME_BOX = (63, 825, 1126, 923)
+NAME_BOX = tuple(P["_nom_box"])
 # Centre du « D » (estimé sur le tracé) pour le masque de peinture de l'arc
 DC, DR = (881, 570), 178
 
@@ -36,7 +37,7 @@ def _subpaths(d):
     return [m + "Z" for m in re.split(r"Z", d) if m.strip()]
 
 
-def svg(layout="stacked", mode="color", animated=False, title="Artisan Druart, couverture et ravalement", cls="logo-svg", uid="lg"):
+def svg(layout="stacked", mode="color", animated=False, title="Maison Rénovation BTP, couverture et ravalement", cls="logo-svg", uid="lg"):
     col = COLORS[mode]
     if layout == "stacked":
         vb = "40 328 1100 674"
@@ -46,16 +47,10 @@ def svg(layout="stacked", mode="color", animated=False, title="Artisan Druart, c
         vb = "40 328 1086 482"
         groups = MARK
         name_tr = ""
-    else:  # horizontal
-        k = 1.8
-        x0 = MARK_BOX[2] + 80
-        yc = (MARK_BOX[1] + MARK_BOX[3]) / 2
-        ny = (NAME_BOX[1] + NAME_BOX[3]) / 2
-        tx, ty = x0 - NAME_BOX[0] * k, yc - ny * k
-        w = x0 + (NAME_BOX[2] - NAME_BOX[0]) * k - 40 + 12
-        vb = f"40 328 {w:.0f} 482"
-        groups = MARK + NAME
-        name_tr = f' transform="translate({tx:.1f} {ty:.1f}) scale({k})"'
+    else:  # horizontal : nom sur deux lignes à droite du pictogramme
+        vb = f"40 328 {P['_h_right'] - 40 + 12:.0f} 482"
+        groups = MARK + HNAME
+        name_tr = ""
     parts = []
     if animated:
         a0 = math.radians(-112)
@@ -71,14 +66,18 @@ def svg(layout="stacked", mode="color", animated=False, title="Artisan Druart, c
         parts.append(f'<g mask="url(#{uid}-m)">{_path("arc", col)}</g>')
         parts.append(f'<g class="lg-roller">{_path("roller_d", col)}{_path("roller_t", col)}</g>')
         if layout != "mark":
-            parts.append(f'<g{name_tr}><g class="lg-artisan">{_path("artisan", col)}</g><g class="lg-druart">{_path("druart", col)}</g>')
+            if layout == "horizontal":
+                parts.append(f'<g><g class="lg-nom-a">{_path("h_l1", col)}{_path("h_l2a", col)}</g><g class="lg-nom-b">{_path("h_l2b", col)}</g>')
+            else:
+                parts.append(f'<g{name_tr}><g class="lg-nom-a">{_path("nom_a", col)}</g><g class="lg-nom-b">{_path("nom_b", col)}</g>')
             if layout == "stacked":
                 parts.append(f'<g class="lg-lines">{_path("lines", col)}</g><g class="lg-tag">{_path("tagline_t", col)}{_path("tagline_d", col)}</g>')
             parts.append("</g>")
     else:
         parts += [_path(g, col) for g in MARK]
         if layout != "mark":
-            parts.append(f"<g{name_tr}>" + "".join(_path(g, col) for g in (NAME + (TAG if layout == "stacked" else []))) + "</g>")
+            names = HNAME if layout == "horizontal" else NAME + TAG
+            parts.append(f"<g{name_tr}>" + "".join(_path(g, col) for g in names) + "</g>")
     a = " aria-hidden=\"true\"" if not title else f' role="img" aria-label="{title}"'
     t = f"<title>{title}</title>" if title else ""
     return f'<svg class="{cls}{" logo-anim" if animated else ""}" xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"{a}>{t}{"".join(parts)}</svg>'

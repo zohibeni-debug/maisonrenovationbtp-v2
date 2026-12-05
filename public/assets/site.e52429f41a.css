@@ -1,4 +1,4 @@
-/* Artisan Druart – Maison Rénovation
+/* Maison Rénovation BTP
    Fond blanc, Archivo (titres larges et gras, texte normal), taupe du logo, encre et sable. */
 
 @font-face { font-family: "Archivo"; src: url(/assets/fonts/archivo.258a93fe.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
@@ -76,6 +76,7 @@ strong { font-weight: 700; }
 .hd-in { display: flex; align-items: center; gap: 1.6rem; min-height: var(--hd); }
 .brand { display: inline-flex; align-items: center; flex: none; }
 .brand img { height: 46px; width: auto; }
+.brand img.lg-full { height: 40px; }
 .brand .lg-mark { display: none; height: 44px; }
 .brand .lg-light { display: none; }
 .nav { margin-left: auto; }
@@ -91,6 +92,14 @@ strong { font-weight: 700; }
 .sub-list a small { color: var(--gris); font-weight: 500; white-space: nowrap; }
 .sub-list a:hover, .sub-list a[aria-current="page"] { background: var(--taupe-xl); color: var(--taupe-d); }
 .nav-foot { display: none; }
+/* En-tête entre 1180 et 1300 px : tout sur une ligne */
+.nav-list > li > a, .sub > summary, .hd-tel { white-space: nowrap; }
+@media (min-width: 1180px) and (max-width: 1300px) {
+  .hd-in { gap: 1rem; }
+  .nav-list > li > a, .sub > summary { padding: .5rem .55rem; font-size: .92rem; }
+  .hd-tel { padding: .6rem .9rem; }
+}
+
 .hd-tel { min-height: 46px; padding: .6rem 1.1rem; }
 .menu-btn { display: none; margin-left: auto; width: 48px; height: 48px; border: 2px solid currentColor; border-radius: 999px; background: transparent; color: var(--encre); cursor: pointer; align-items: center; justify-content: center; }
 .menu-btn .ico { width: 22px; height: 22px; }
@@ -106,10 +115,10 @@ strong { font-weight: 700; }
 .p-home .hd:not(.solid):not(.open) .nav-list > li > a:hover, .p-home .hd:not(.solid):not(.open) .sub > summary:hover { background: rgba(255,255,255,.14); }
 .p-home .hd.solid, .p-home .hd.open { background: rgba(255,255,255,.98); border-color: var(--ligne); }
 
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .sub-list { position: absolute; top: calc(100% + 12px); left: -.5rem; min-width: 360px; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1179px) {
   .menu-btn { display: inline-flex; }
   .hd-tel { margin-left: auto; }
   .hd-tel + .menu-btn { margin-left: 0; }
@@ -164,7 +173,7 @@ strong { font-weight: 700; }
 }
 
 /* Logo animé */
-.logo-anim .lg-roof, .logo-anim .lg-base, .logo-anim .lg-w, .logo-anim .lg-roller, .logo-anim .lg-artisan, .logo-anim .lg-druart, .logo-anim .lg-lines, .logo-anim .lg-tag { transform-box: fill-box; }
+.logo-anim .lg-roof, .logo-anim .lg-base, .logo-anim .lg-w, .logo-anim .lg-roller, .logo-anim .lg-nom-a, .logo-anim .lg-nom-b, .logo-anim .lg-lines, .logo-anim .lg-tag { transform-box: fill-box; }
 .js .logo-anim .lg-roof { animation: lgRise .8s cubic-bezier(.2,.8,.2,1) .15s both; transform-origin: 50% 100%; }
 .js .logo-anim .lg-base { animation: lgWipe .6s cubic-bezier(.6,0,.2,1) .6s both; transform-origin: 0 50%; }
 .js .logo-anim .lg-w { animation: lgPop .4s cubic-bezier(.2,1.5,.4,1) both; transform-origin: 50% 50%; }
@@ -172,8 +181,8 @@ strong { font-weight: 700; }
 .js .logo-anim .lg-w:nth-child(3) { animation-delay: 1.11s; } .js .logo-anim .lg-w:nth-child(4) { animation-delay: 1.19s; }
 .js .logo-anim .lg-roller { animation: lgDrop .7s cubic-bezier(.2,1.35,.4,1) 1.2s both; }
 .js .logo-anim .lg-paint { stroke-dasharray: 1; animation: lgPaint .9s cubic-bezier(.65,0,.35,1) 1.75s both; }
-.js .logo-anim .lg-artisan { animation: lgUp .6s cubic-bezier(.2,.8,.2,1) 2.35s both; }
-.js .logo-anim .lg-druart { animation: lgUp .6s cubic-bezier(.2,.8,.2,1) 2.5s both; }
+.js .logo-anim .lg-nom-a { animation: lgUp .6s cubic-bezier(.2,.8,.2,1) 2.35s both; }
+.js .logo-anim .lg-nom-b { animation: lgUp .6s cubic-bezier(.2,.8,.2,1) 2.5s both; }
 .js .logo-anim .lg-lines { animation: lgWipe .5s ease 2.75s both; transform-origin: 50% 50%; }
 .js .logo-anim .lg-tag { animation: lgFade .6s ease 2.85s both; }
 @keyframes lgRise { from { opacity: 0; transform: translateY(60px) scale(.94); } to { opacity: 1; transform: none; } }
@@ -598,4 +607,4 @@ html:not(.js) .sw-list { display: none; }
 .steps-about { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .brands-art { border-top: 0; padding-top: 0; }
 .art .zones-map { margin: 1rem 0 1.2rem; overflow: hidden; }
-@media (min-width: 1100px) and (max-width: 1280px) { .nav-list > li > a, .sub > summary { padding: .5rem .55rem; font-size: .94rem; } .hd-in { gap: 1rem; } }
+@media (min-width: 1180px) and (max-width: 1280px) { .nav-list > li > a, .sub > summary { padding: .5rem .55rem; font-size: .94rem; } .hd-in { gap: 1rem; } }

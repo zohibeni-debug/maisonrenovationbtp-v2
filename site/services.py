@@ -537,8 +537,6 @@ SERVICES = [
 <p>Couvreurs et charpentiers, nous intervenons aussi sur la structure du toit, en neuf comme en rénovation. Lors d'une réfection, nous remplaçons les liteaux, les chevrons ou les pièces de bois abîmées par l'humidité, et nous renforçons les fermes qui ont fléchi. Un traitement insecticide et fongicide protège ensuite les bois conservés. Sur une extension ou un appentis, nous posons une charpente neuve et sa couverture.</p>"""),
             ("Urgence toiture à Mitry-Mory et alentours, 7 jours sur 7", """
 <p>Après un coup de vent ou un orage, nous intervenons pour mettre la maison hors d'eau : bâchage, remplacement provisoire des tuiles, dégagement des gouttières. Prenez des photos des dégâts et prévenez votre assureur. Notre devis de réparation sert à constituer le dossier.</p>"""),
-            ("Notre site dédié à la toiture", """
-<p>Pour un projet uniquement de toiture (charpente, couverture neuve, isolation des combles), retrouvez nos réalisations sur notre site de couvreur, <a href="https://artisandruart.fr/" rel="noopener">artisandruart.fr</a>.</p>"""),
             ("Repères de prix en toiture", "[[prix-toiture]]"),
         ],
         "faq": [

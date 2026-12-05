@@ -1,5 +1,5 @@
 /**
- * Artisan Druart (maisonrenovationbtp.fr) : petit serveur Cloudflare.
+ * Maison Rénovation BTP (maisonrenovationbtp.fr) : petit serveur Cloudflare.
  *
  * Les pages du site sont des fichiers statiques (dossier public/), servies directement par Cloudflare.
  * Ce script ne traite qu'une adresse : POST /api/devis, le formulaire de demande de devis.

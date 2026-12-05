@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Image de partage, icônes et logo PNG à partir du logo du client (site/brand-src/logo-artisan-druart.png)."""
+"""Image de partage, icônes et logo PNG.
+
+Logo complet : site/brand-src/logo-maison-renovation-btp.png (rendu du SVG, nom « Maison Rénovation BTP »).
+Pictogramme des icônes : découpé dans le logo d'origine du client (sans texte)."""
 import io, os
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
@@ -8,9 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site", "brand")
 os.makedirs(OUT, exist_ok=True)
 src = Image.open(os.path.join(ROOT, "site", "brand-src", "logo-artisan-druart.png")).convert("RGBA")
-logo = src.crop(src.getbbox())                       # logo complet détouré
+full = Image.open(os.path.join(ROOT, "site", "brand-src", "logo-maison-renovation-btp.png")).convert("RGBA")
+logo = full.crop(full.getbbox())                     # logo complet détouré
 mark = src.crop((40, 330, 1130, 812))                # pictogramme seul
-src.save(os.path.join(OUT, "logo-artisan-druart-2ea109d7.png"))   # ancienne adresse du logo
 l2 = logo.copy(); l2.thumbnail((600, 600), Image.LANCZOS); l2.save(os.path.join(OUT, "logo.png"), optimize=True)
 
 def ttf(name):

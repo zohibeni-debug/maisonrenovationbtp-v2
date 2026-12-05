@@ -2,7 +2,7 @@
 """Prépare les photos du site à partir de site/photos-src/.
 
 Déposer dans site/photos-src/ les images de l'ancien site, avec leur nom d'origine
-(ex. ravalement-avant-1400.jpg, carte-enduit-8d38b9a8.jpg, logo-artisan-druart-2ea109d7.png).
+(ex. ravalement-avant-1400.jpg, carte-enduit-8d38b9a8.jpg, logo-2ea109d7.png).
 Le script :
   - reconnaît chaque image d'après son nom (voir ALTS) et garde la plus grande version ;
   - produit site/img-out/<clé>-<largeur>.webp en 480, 960 et 1440 px (sans agrandir) ;
@@ -27,8 +27,8 @@ WIDTHS_HERO = [768, 1280, 1672]
 
 # Textes alternatifs (repris de l'ancien site et précisés)
 ALTS = {
-    "logo": "Artisan Druart, ravalement et couverture",
-    "logo-blanc": "Artisan Druart",
+    "logo": "Maison Rénovation BTP, ravalement et couverture",
+    "logo-blanc": "Maison Rénovation BTP",
     "hero-blanc-casse": "Pavillon contemporain à l'enduit blanc cassé",
     "ravalement-avant": "Façade en travaux : panneaux d'isolation posés avant l'enduit",
     "ravalement-apres": "Maison après ravalement : façade enduite, finition claire",
@@ -43,7 +43,7 @@ ALTS = {
     "couverture-apres": "Toiture après réfection : tuiles neuves sur le versant",
     "carte-demoussage": "Démoussage d'une toiture en tuiles",
     "carte-zinguerie": "Pose d'une gouttière et d'une descente en acier laqué",
-    "hero-chantier": "Façadier d'Artisan Druart sur un chantier de ravalement, menuiseries et descentes protégées",
+    "hero-chantier": "Façadier de Maison Rénovation BTP sur un chantier de ravalement, menuiseries et descentes protégées",
     # photos du diagnostic de façade (accueil)
     "diag-salissures": "Façade enduite avec coulures noires sous l'appui de fenêtre et algues vertes en pied de mur",
     "diag-faiencage": "Enduit de façade faïencé : réseau de fines craquelures près d'une fenêtre",

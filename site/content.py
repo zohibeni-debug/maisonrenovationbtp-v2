@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contenus communs du site maisonrenovationbtp.fr (Artisan Druart, Maison Rénovation).
+"""Contenus communs du site maisonrenovationbtp.fr (Maison Rénovation BTP).
 
 Les textes des prestations sont dans services.py, les guides dans guides.py,
 les pages communes dans communes.py.
@@ -8,9 +8,8 @@ les pages communes dans communes.py.
 SITE_URL = "https://maisonrenovationbtp.fr"
 
 BUSINESS = {
-    "name": "Artisan Druart – Maison Rénovation",
-    "short": "Artisan Druart",
-    "gbp": "Artisan Druart - Maison Renovation",
+    "name": "Maison Rénovation BTP",
+    "short": "Maison Rénovation BTP",
     "phone": "06 20 14 69 91",
     "phone_e164": "+33620146991",
     "phone2": "06 51 28 34 89",
@@ -21,11 +20,7 @@ BUSINESS = {
     "postcode": "77290",
     "city": "Mitry-Mory",
     "dept": "Seine-et-Marne",
-    "sister_url": "https://artisandruart.fr/",
-    "google_rating": "5,0",
-    "google_count": 73,
     "google_review_url": "https://g.page/r/CavVWlsAJ5WoECE/review",
-    "mappy_rating": "5/5",
 }
 
 # À confirmer avec le client avant la bascule du domaine (laisser vide = non affiché)

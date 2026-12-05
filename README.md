@@ -1,6 +1,6 @@
-# maisonrenovationbtp.fr : site d'Artisan Druart, Maison Rénovation
+# maisonrenovationbtp.fr : site d'Maison Rénovation BTP, Maison Rénovation
 
-Site du façadier et couvreur Artisan Druart, à Mitry-Mory (77). Ses pages sont en HTML complet, lisibles par Google sans JavaScript. Il est hébergé sur Cloudflare : un Worker sert les fichiers statiques et traite le formulaire de devis.
+Site du façadier et couvreur Maison Rénovation BTP, à Mitry-Mory (77). Ses pages sont en HTML complet, lisibles par Google sans JavaScript. Il est hébergé sur Cloudflare : un Worker sert les fichiers statiques et traite le formulaire de devis.
 
 Il compte 93 pages, toutes aux mêmes adresses que sur l'ancien site :
 - l'accueil ;
