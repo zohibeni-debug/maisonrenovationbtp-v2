@@ -15,6 +15,7 @@ import zlib
 from datetime import date
 
 import art
+import stock as ST
 import communes as CM
 import logo as LG
 import content as C
@@ -168,7 +169,9 @@ def tile_or_photo(tile_key, uid, alt=None, sizes="(min-width: 960px) 40vw, 100vw
     return art.tile(tile_key, uid, cls=cls, label=alt)
 
 
-def visual(photo_key, tile_key, uid, alt, sizes="(min-width: 960px) 40vw, 100vw", eager=False):
+def visual(photo_key, tile_key, uid, alt, sizes="(min-width: 960px) 40vw, 100vw", eager=False, stock=None):
+    if stock and ST.has(stock):
+        return f'<figure class="visual">{ST.img(stock, sizes, eager=eager)}</figure>'
     if photo_key and has_photo(photo_key):
         return f'<figure class="visual">{img(photo_key, alt, sizes, eager=eager)}</figure>'
     if has_photo("diag-" + tile_key):
@@ -441,6 +444,18 @@ def faq_html(faq, title="Questions fréquentes", hid="faq"):
     return f'<section class="sec sec-faq" aria-labelledby="{hid}"><div class="wrap narrow"><h2 id="{hid}">{title}</h2>{items}</div></section>'
 
 
+def svc_cards(slugs, cls="", eager_first=False):
+    """Cartes de services avec photo, prix indicatif et lien."""
+    cards = []
+    for i, slug in enumerate(slugs):
+        s = SV.BY_SLUG[slug]
+        pic = ST.img(slug, "(min-width: 1100px) 30vw, (min-width: 640px) 45vw, 100vw", cls="sc-img") if ST.has(slug) else ""
+        cards.append(f'<li class="sc"><a href="/{slug}/"><span class="sc-pic">{pic}</span><span class="sc-body">'
+                     f'<span class="sc-t">{esc(s["name"])}</span><span class="sc-d">{esc(SHORT[slug])}</span>'
+                     f'<span class="sc-f"><span class="sc-p">{esc(price_label(slug))}</span><span class="sc-go" aria-hidden="true">→</span></span></span></a></li>')
+    return f'<ul class="svc-grid {cls}">{"".join(cards)}</ul>'
+
+
 def devis_list(slugs, cls=""):
     rows = []
     for slug in slugs:
@@ -637,7 +652,7 @@ def build_home():
     if ba:
         ba_sec = f"""<section class="sec sec-sable" aria-labelledby="ba-t"><div class="wrap ba-grid">
 <div><h2 id="ba-t">Avant, après</h2><p>Échafaudage monté, isolant posé, puis enduit de finition clair : la même façade, à quelques semaines d'écart.</p></div>{ba}</div></section>"""
-    roof_vis = ba2 or visual("couverture-apres", "toiture", "rf", "Toiture en tuiles mécaniques en partie couverte de mousses")
+    roof_vis = ba2 or visual("couverture-apres", "toiture", "rf", "Couvreurs au travail sur une toiture en tuiles", stock="couverture-toiture")
     toit = "".join(f'<li><a href="/{s["slug"]}/"><span>{esc(s["name"])}</span><small>{esc(SHORT[s["slug"]])}</small></a></li>' for s in SV.TOITURE)
     brands = "".join(f"<li>{esc(b)}</li>" for b in C.BRANDS)
     tick = "".join(f"<li>{esc(t)}</li>" for t in TICKER)
@@ -655,6 +670,14 @@ def build_home():
                  f'width="{m["w"]}" height="{m["h"]}" alt="" fetchpriority="high" decoding="async">')
         head_extra = f'\n<link rel="preload" as="image" imagesrcset="{ss}" imagesizes="100vw" fetchpriority="high">'
     body = f"""
+<section class="sec svc-sec" aria-labelledby="postes-t">
+<div class="wrap">
+<div class="sec-head"><h2 id="postes-t">Nos travaux de façade et de toiture à Mitry-Mory</h2>
+<p>Ravalement, enduit, peinture, fissures, isolation, couverture : chaque prestation a sa page, ses étapes et son prix indicatif au mètre carré. Le prix ferme est fixé après la visite, gratuite.</p></div>
+{svc_cards([s['slug'] for s in SV.FACADE] + [s['slug'] for s in SV.TOITURE])}
+<p class="svc-more"><a class="more" href="/prix-ravalement-facade/">Estimer le budget de ma façade</a></p>
+</div>
+</section>
 <section class="hero-video" aria-labelledby="hero-t">
 <div class="hero-media" aria-hidden="true">{video}</div>
 <div class="wrap hero-grid">
@@ -679,16 +702,7 @@ def build_home():
 </div>
 </div>
 
-<section class="sec sec-sable" aria-labelledby="postes-t">
-<div class="wrap split">
-<div class="split-h">
-<h2 id="postes-t">Nos travaux de façade à Mitry-Mory, poste par poste</h2>
-<p>Comme sur nos devis : chaque travail a sa ligne et son prix au mètre carré. Les fourchettes sont indicatives, le prix ferme est fixé après la visite.</p>
-<p><a class="more" href="/prix-ravalement-facade/">Estimer le budget de ma façade</a></p>
-</div>
-{devis_list([s['slug'] for s in SV.FACADE])}
-</div>
-</section>
+
 {ba_sec}
 <section class="sec" aria-labelledby="etapes-t">
 <div class="wrap">
@@ -731,7 +745,7 @@ def build_home():
 {zones_block()}
 <p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p>
 </div>
-<div class="zones-map">{art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte de la zone d'intervention autour de Mitry-Mory")}</div>
 </div>
 </section>
 {faq_html(C.HOME_FAQ, title="Questions fréquentes sur le ravalement de façade")}
@@ -769,7 +783,7 @@ def build_service(s):
 <ul class="ticks">{points}</ul>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div>
 </div>
-{visual(s.get('photo'), s['tile'], 'v', s['name'], eager=True)}
+{visual(s.get('photo'), s['tile'], 'v', s['name'], eager=True, stock=s['slug'])}
 </div>
 </section>
 <div class="wrap body-grid">
@@ -807,6 +821,9 @@ def _type_for(slug):
             "zinguerie-gouttieres": "Gouttières / zinguerie"}.get(slug)
 
 
+GUIDE_STOCK = {"prix-ravalement-facade": "ravalement-facade", "ravalement-facade-declaration-prealable": "impermeabilisation-facade", "choisir-couleur-facade": "peinture-facade"}
+
+
 def build_guide(g):
     path = f"/{g['slug']}/"
     others = "".join(f'<li><a href="/{o["slug"]}/"><span>{esc(o["name"])}</span><small>Guide</small></a></li>' for o in G.GUIDES if o["slug"] != g["slug"])
@@ -819,7 +836,7 @@ def build_guide(g):
 <p class="lead">{esc(g['lead'])}</p>
 <p class="meta">Mis à jour le {date.today().strftime('%d/%m/%Y')} par {esc(B['short'])}, façadier à Mitry-Mory</p>
 </div>
-{visual(None, g['tile'], 'v', g['name'], eager=True)}
+{visual(None, g['tile'], 'v', g['name'], eager=True, stock=GUIDE_STOCK.get(g['slug']))}
 </div>
 </section>
 <div class="wrap body-grid">
@@ -837,7 +854,7 @@ def build_guide(g):
 def build_conseils():
     cards = []
     for i, g in enumerate(G.GUIDES):
-        cards.append(f'<li class="gc"><a href="/{g["slug"]}/">{tile_or_photo(g["tile"], "c" + str(i), "", "(min-width: 900px) 30vw, 100vw")}<span class="gc-t">{esc(g["name"])}</span><span class="gc-d">{esc(g["desc"])}</span></a></li>')
+        cards.append(f'<li class="gc"><a href="/{g["slug"]}/">{ST.img(GUIDE_STOCK[g["slug"]], "(min-width: 900px) 30vw, 100vw", cls="tile", alt="")}<span class="gc-t">{esc(g["name"])}</span><span class="gc-d">{esc(g["desc"])}</span></a></li>')
     svc = "".join(f'<li><a href="/{s["slug"]}/"><span>{esc(s["name"])}</span><small>{esc(SHORT[s["slug"]])}</small></a></li>' for s in SV.SERVICES)
     body = f"""
 <section class="ph ph-plain"><div class="wrap narrow"><h1>Conseils pour votre ravalement de façade en Seine-et-Marne</h1><p class="lead">{esc(G.CONSEILS_INTRO)}</p></div></section>
@@ -858,7 +875,7 @@ def build_zones():
 <section class="ph ph-plain"><div class="wrap ph-grid ph-zones">
 <div class="ph-txt"><h1>Zones d'intervention : 50 km autour de Mitry-Mory</h1><p class="lead">{esc(G.ZONES_INTRO)}</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div></div>
-<div class="zones-map">{art.zone_map(cls="map map-big", links=True, title="Carte des 73 communes où nous intervenons")}</div>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 9, "Carte de la zone d'intervention : 50 km autour de Mitry-Mory", cls="gmap gmap-big")}</div>
 </div></section>
 <section class="sec sec-tight"><div class="wrap zg-grid">{zones_block(full=True)}</div></section>
 {form_section()}
@@ -871,6 +888,17 @@ def build_zones():
 def dir_phrase(bearing):
     d = CM.direction(bearing)
     return ("à l'" + d) if d in ("est", "ouest") else ("au " + d)
+
+
+def gmap(query, zoom, title, cls="gmap"):
+    from urllib.parse import quote_plus
+    src = f"https://maps.google.com/maps?q={quote_plus(query)}&z={zoom}&hl=fr&output=embed"
+    return (f'<div class="{cls}"><iframe src="{src}" title="{esc(title)}" loading="lazy" '
+            f'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>')
+
+
+COMMUNE_STOCK = ["ravalement-facade", "enduit-facade", "peinture-facade", "impermeabilisation-facade", "ravalement-meuliere",
+                 "traitement-fissures-facade", "nettoyage-facade", "isolation-thermique-exterieure"]
 
 
 def build_commune(c):
@@ -944,7 +972,7 @@ def build_commune(c):
 <div class="cta-row">{tel_btn()}{devis_btn()}</div>
 <dl class="facts">{facts_html}</dl>
 </div>
-<figure class="visual visual-map">{art.zone_map(current=c, cls="map map-mini", links=False, title=f"Position {de} par rapport à Mitry-Mory")}<figcaption>{esc(name)} et Mitry-Mory, cercles tous les 10 km</figcaption></figure>
+{visual(None, "salissures", "v", "", eager=True, stock=COMMUNE_STOCK[int(c["insee"][-3:]) % len(COMMUNE_STOCK)])}
 </div>
 </section>
 <div class="wrap body-grid">
@@ -964,8 +992,9 @@ def build_commune(c):
 {faq_html(faq, title=f"Questions fréquentes sur le ravalement {esc(a)}")}
 <section class="sec sec-near" aria-labelledby="near-t"><div class="wrap">
 <h2 id="near-t">Nous intervenons aussi près {esc(de)}</h2>
-<p>{near_p}</p>
-{neigh_html}
+<div class="near-grid"><div><p>{near_p}</p>
+{neigh_html}</div>
+{gmap(f"{name} {cp}", 12, f"Carte de {name}")}</div>
 <p><a class="more" href="/zones-intervention/">Les 73 communes de notre zone</a></p>
 </div></section>
 {form_section(commune=name, title=f"Devis gratuit de ravalement {esc(a)}")}
@@ -1044,7 +1073,7 @@ def build_about():
 <p class="small" style="margin-top:1rem">Et en toiture : <a href="/couverture-toiture/">couverture et charpente</a>, <a href="/demoussage-toiture/">démoussage</a>, <a href="/zinguerie-gouttieres/">zinguerie et gouttières</a>.</p></section>
 <section class="art-sec" aria-labelledby="ou"><h2 id="ou">Où nous intervenons : Mitry-Mory et 50 km autour</h2>
 <p>Dans 73 communes à moins de 50 km de Mitry-Mory, de Compans à Coulommiers.</p>
-<div class="zones-map">{art.zone_map(cls="map", links=True, title="Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte de la zone d'intervention autour de Mitry-Mory")}</div>
 <p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p></section>
 </article>
 <div class="aside-col">{aside_card(head="Parlons de votre façade")}</div>
@@ -1186,7 +1215,7 @@ def tech_files():
         red.append(f"{a}/ {b} 301")
     red.append("/index.html / 301")
     write("/_redirects", "\n".join(red) + "\n")
-    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+    csp = ("default-src 'self'; script-src 'self' '" + EARLY_JS_HASH + "'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://images.unsplash.com; frame-src https://maps.google.com https://www.google.com; "
            "font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'")
     hd = f"""/*
   X-Content-Type-Options: nosniff
