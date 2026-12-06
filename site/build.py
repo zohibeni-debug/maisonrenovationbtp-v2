@@ -670,14 +670,6 @@ def build_home():
                  f'width="{m["w"]}" height="{m["h"]}" alt="" fetchpriority="high" decoding="async">')
         head_extra = f'\n<link rel="preload" as="image" imagesrcset="{ss}" imagesizes="100vw" fetchpriority="high">'
     body = f"""
-<section class="sec svc-sec" aria-labelledby="postes-t">
-<div class="wrap">
-<div class="sec-head"><h2 id="postes-t">Nos travaux de façade et de toiture à Mitry-Mory</h2>
-<p>Ravalement, enduit, peinture, fissures, isolation, couverture : chaque prestation a sa page, ses étapes et son prix indicatif au mètre carré. Le prix ferme est fixé après la visite, gratuite.</p></div>
-{svc_cards([s['slug'] for s in SV.FACADE] + [s['slug'] for s in SV.TOITURE])}
-<p class="svc-more"><a class="more" href="/prix-ravalement-facade/">Estimer le budget de ma façade</a></p>
-</div>
-</section>
 <section class="hero-video" aria-labelledby="hero-t">
 <div class="hero-media" aria-hidden="true">{video}</div>
 <div class="wrap hero-grid">
@@ -695,6 +687,14 @@ def build_home():
 </div>
 </section>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><ul>{tick}</ul><ul>{tick}</ul></div></div>
+<section class="sec svc-sec" aria-labelledby="postes-t">
+<div class="wrap">
+<div class="sec-head"><h2 id="postes-t">Nos travaux de façade et de toiture à Mitry-Mory</h2>
+<p>Ravalement, enduit, peinture, fissures, isolation, couverture : chaque prestation a sa page, ses étapes et son prix indicatif au mètre carré. Le prix ferme est fixé après la visite, gratuite.</p></div>
+{svc_cards([s['slug'] for s in SV.FACADE] + [s['slug'] for s in SV.TOITURE])}
+<p class="svc-more"><a class="more" href="/prix-ravalement-facade/">Estimer le budget de ma façade</a></p>
+</div>
+</section>
 
 <div class="sec">
 <div class="wrap">
