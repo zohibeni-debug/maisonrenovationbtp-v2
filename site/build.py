@@ -994,7 +994,7 @@ def build_commune(c):
 <h2 id="near-t">Nous intervenons aussi près {esc(de)}</h2>
 <div class="near-grid"><div><p>{near_p}</p>
 {neigh_html}</div>
-{gmap(f"{name} {cp}", 12, f"Carte de {name}")}</div>
+{gmap(f"{name}, {c['dept_name']}, France", 12, f"Carte de {name}")}</div>
 <p><a class="more" href="/zones-intervention/">Les 73 communes de notre zone</a></p>
 </div></section>
 {form_section(commune=name, title=f"Devis gratuit de ravalement {esc(a)}")}
