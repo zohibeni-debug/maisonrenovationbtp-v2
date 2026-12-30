@@ -203,8 +203,7 @@ def org_schema():
                     "addressLocality": B["city"], "addressRegion": "Île-de-France", "addressCountry": "FR"},
         "areaServed": [{"@type": "GeoCircle", "geoMidpoint": {"@type": "GeoCoordinates", "latitude": CM.MITRY[0], "longitude": CM.MITRY[1]}, "geoRadius": 50000}]
         + [{"@type": "City", "name": c["name"]} for c in CM.COMMUNES],
-        "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone_e164"], "contactType": "customer service", "areaServed": "FR", "availableLanguage": "fr"},
-                         {"@type": "ContactPoint", "telephone": B["phone2_e164"], "contactType": "customer service", "areaServed": "FR", "availableLanguage": "fr"}],
+        "contactPoint": [{"@type": "ContactPoint", "telephone": B["phone_e164"], "contactType": "customer service", "areaServed": "FR", "availableLanguage": "fr"}],
         "knowsAbout": [s["name"] for s in SV.SERVICES],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Travaux de façade et de toiture",
                             "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": f"{URL}/{s['slug']}/"}} for s in SV.SERVICES]},
@@ -306,7 +305,7 @@ def header(current):
         {link('qui-sommes-nous', 'Qui sommes-nous')}
         {link('contact', 'Contact')}
       </ul>
-      <div class="nav-foot">{tel_btn('btn btn-primary', B['phone'])}<a class="btn btn-ghost" href="tel:{B['phone2_e164']}">{ICONS['tel']}<span>{B['phone2']}</span></a></div>
+      <div class="nav-foot">{tel_btn('btn btn-primary', B['phone'])}</div>
     </nav>
     {tel_btn('btn btn-primary hd-tel', B['phone'])}
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">{ICONS['menu']}{ICONS['close']}</button>
@@ -327,7 +326,7 @@ def footer(cls=""):
       <p>Façadier, couvreur et charpentier à Mitry-Mory. Ravalement, enduit, peinture, meulière, isolation par l'extérieur et toiture, dans un rayon de 50 km.</p>
       <address>
         <p>{ICONS['pin']}<span>{esc(B['street'])}<br>{B['postcode']} {B['city']}</span></p>
-        <p>{ICONS['tel']}<span><a href="tel:{B['phone_e164']}">{B['phone']}</a> ou <a href="tel:{B['phone2_e164']}">{B['phone2']}</a>, 7 j/7</span></p>
+        <p>{ICONS['tel']}<span><a href="tel:{B['phone_e164']}">{B['phone']}</a>, 7 j/7</span></p>
         <p>{ICONS['mail']}<span><a href="mailto:{B['email']}">{B['email']}</a></span></p>
       </address>
     </div>
@@ -553,7 +552,7 @@ def form_section(commune=None, title="Demandez votre devis gratuit", type_defaul
 <li>{ICONS['check']}<span>Attestation d'assurance décennale jointe au devis</span></li>
 </ul>
 <p class="devis-tel">Vous préférez appeler ? {tel_btn('btn btn-primary', B['phone'])}</p>
-<p class="small">Ou au <a href="tel:{B['phone2_e164']}">{B['phone2']}</a>, 7 jours sur 7.</p>
+<p class="small">7 jours sur 7.</p>
 </div>
 {form_html(commune, type_default)}
 </div></section>"""
@@ -1016,7 +1015,7 @@ ABOUT_FAQ = [
     ("Êtes-vous assurés ?",
      "Oui, en responsabilité civile professionnelle et en garantie décennale. L'attestation d'assurance décennale est jointe à chaque devis."),
     ("Comment vous joindre ?",
-     "Par téléphone au 06 20 14 69 91 ou au 06 51 28 34 89, 7 jours sur 7, par email à maison.renovationbtp@gmail.com, ou avec le formulaire de devis du site."),
+     "Par téléphone au 06 20 14 69 91, 7 jours sur 7, par email à maison.renovationbtp@gmail.com, ou avec le formulaire de devis du site."),
 ]
 
 
@@ -1096,7 +1095,7 @@ def build_contact():
 <p class="lead">Appelez-nous ou décrivez votre projet dans le formulaire : nous vous rappelons pour convenir d'une visite, puis vous recevez un devis détaillé sous 48 heures.</p></div>
 <div class="contact-card">
 <p class="cc-l">Téléphone, 7 j/7</p>
-<p class="cc-tel"><a href="tel:{B['phone_e164']}">{B['phone']}</a><br><a href="tel:{B['phone2_e164']}">{B['phone2']}</a></p>
+<p class="cc-tel"><a href="tel:{B['phone_e164']}">{B['phone']}</a></p>
 <p class="cc-l">Email</p><p><a href="mailto:{B['email']}">{B['email']}</a></p>
 <p class="cc-l">Adresse</p><p>{esc(B['name'])}<br>{esc(B['street'])}<br>{B['postcode']} {B['city']}</p>
 <p><a class="more" href="{maps}" rel="noopener">Itinéraire sur Google Maps</a></p>
@@ -1105,7 +1104,7 @@ def build_contact():
 {form_section(title="Votre demande de devis")}
 """
     page("/contact/", "Contact et devis gratuit à Mitry-Mory | Maison Rénovation BTP",
-         "Contactez Maison Rénovation BTP, façadier et couvreur à Mitry-Mory : 06 20 14 69 91 ou 06 51 28 34 89, 7 j/7. Demande de devis gratuit en ligne, réponse sous 48 h.",
+         "Contactez Maison Rénovation BTP, façadier et couvreur à Mitry-Mory : 06 20 14 69 91, 7 j/7. Demande de devis gratuit en ligne, réponse sous 48 h.",
          body, crumbs=[("Contact", "/contact/")], current="contact", priority="0.7", cls="p-contact",
          schema=[{"@context": "https://schema.org", "@type": "ContactPage", "url": URL + "/contact/", "about": {"@id": ORG_ID}}])
 
@@ -1247,7 +1246,7 @@ https://:version.:project.:subdomain.workers.dev/*
            "theme_color": "#806d61", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}
     write("/site.webmanifest", json.dumps(man, ensure_ascii=False, indent=1))
     ll = [f"# {B['name']}", "",
-          f"> Façadier et couvreur à {B['city']} ({B['postcode']}, {B['dept']}). Ravalement de façade (activité principale) et couverture (activité secondaire) dans un rayon de 50 km : Seine-et-Marne, Seine-Saint-Denis, Val-d'Oise, Val-de-Marne, sud de l'Oise. Téléphone {B['phone']} ou {B['phone2']}, 7 j/7. Email {B['email']}.",
+          f"> Façadier et couvreur à {B['city']} ({B['postcode']}, {B['dept']}). Ravalement de façade (activité principale) et couverture (activité secondaire) dans un rayon de 50 km : Seine-et-Marne, Seine-Saint-Denis, Val-d'Oise, Val-de-Marne, sud de l'Oise. Téléphone {B['phone']}, 7 j/7. Email {B['email']}.",
           "", "## Prestations"]
     ll += [f"- [{s['name']}]({URL}/{s['slug']}/): {SHORT[s['slug']]} ({price_label(s['slug'])})" for s in SV.SERVICES]
     ll += ["", "## Guides"] + [f"- [{g['name']}]({URL}/{g['slug']}/): {g['desc']}" for g in G.GUIDES]

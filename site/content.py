@@ -12,8 +12,6 @@ BUSINESS = {
     "short": "Maison Rénovation BTP",
     "phone": "06 20 14 69 91",
     "phone_e164": "+33620146991",
-    "phone2": "06 51 28 34 89",
-    "phone2_e164": "+33651283489",
     "whatsapp": "33620146991",
     "email": "maison.renovationbtp@gmail.com",
     "street": "13 rue Paul Vaillant Couturier",
