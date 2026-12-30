@@ -230,4 +230,4 @@ def zone_map(current=None, cls="map", links=True, title=None):
     out.append(_home())
     t = f'<title>{html.escape(title)}</title>' if title else ""
     role = 'role="img" ' if not links else ""
-    return f'<svg class="{cls}" viewBox="{" ".join(map(str, VB))}" {role}aria-label="{html.escape(title or "Carte de la zone d intervention")}">{t}{"".join(out)}</svg>'
+    return f'<svg class="{cls}" viewBox="{" ".join(map(str, VB))}" {role}aria-label="{html.escape(title or "Carte des communes où nous intervenons")}">{t}{"".join(out)}</svg>'

@@ -301,7 +301,6 @@ def header(current):
         {sub('Toiture', SV.TOITURE, 'toiture')}
         {link('prix-ravalement-facade', 'Prix')}
         {link('conseils', 'Conseils')}
-        {link('zones-intervention', 'Zones')}
         {link('qui-sommes-nous', 'Qui sommes-nous')}
         {link('contact', 'Contact')}
       </ul>
@@ -332,7 +331,7 @@ def footer(cls=""):
     </div>
     <nav class="ft-nav" aria-label="Façade"><p class="ft-h">Façade</p><ul>{fac}</ul></nav>
     <nav class="ft-nav" aria-label="Toiture et conseils"><p class="ft-h">Toiture</p><ul>{toi}</ul><p class="ft-h">Conseils</p><ul>{gui}<li><a href="/conseils/">Tous les conseils</a></li></ul><p class="ft-h">Entreprise</p><ul><li><a href="/qui-sommes-nous/">Qui sommes-nous</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
-    <nav class="ft-nav" aria-label="Zones d'intervention"><p class="ft-h">Zones</p><ul>{zon}<li><a href="/zones-intervention/">Toutes les communes</a></li></ul></nav>
+    <nav class="ft-nav" aria-label="Les communes où nous intervenons"><p class="ft-h">Les communes où nous intervenons</p><ul>{zon}<li><a href="/zones-intervention/">Toutes les communes</a></li></ul></nav>
   </div>
   <div class="wrap ft-legal">
     <p>© {date.today().year} {esc(B['name'])}</p>
@@ -726,7 +725,7 @@ def build_home():
 <div class="wrap">
 <div class="sec-head"><h2 id="conf-t">Un artisan de Mitry-Mory sur qui compter</h2><p>Une entreprise locale, joignable, assurée, et des devis que l'on peut comparer ligne par ligne.</p></div>
 <dl class="stats">
-<div><dt>50 km</dt><dd><strong>Zone d'intervention</strong>73 communes autour de Mitry-Mory</dd></div>
+<div><dt>50 km</dt><dd><strong>Autour de Mitry-Mory</strong>73 communes où nous intervenons</dd></div>
 <div><dt>48 h</dt><dd><strong>Devis détaillé</strong>après une visite gratuite, chaque poste chiffré</dd></div>
 <div><dt>10 ans</dt><dd><strong>Garantie décennale</strong>attestation jointe à chaque devis</dd></div>
 <div><dt>7 j/7</dt><dd><strong>Joignables</strong>au {B['phone']}, y compris pour une urgence toiture</dd></div>
@@ -742,9 +741,9 @@ def build_home():
 <h2 id="zones-t">Ravalement de façade dans 73 communes autour de Mitry-Mory</h2>
 <p>De Compans, à 3,5 km, à Coulommiers, à 40 km : nous intervenons en Seine-et-Marne, en Seine-Saint-Denis, dans le Val-d'Oise, sur les bords de Marne du Val-de-Marne et dans le sud de l'Oise.</p>
 {zones_block()}
-<p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p>
+<p><a class="more" href="/zones-intervention/">Les communes où nous intervenons</a></p>
 </div>
-<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte de la zone d'intervention autour de Mitry-Mory")}</div>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
 </div>
 </section>
 {faq_html(C.HOME_FAQ, title="Questions fréquentes sur le ravalement de façade")}
@@ -872,16 +871,16 @@ def build_conseils():
 def build_zones():
     body = f"""
 <section class="ph ph-plain"><div class="wrap ph-grid ph-zones">
-<div class="ph-txt"><h1>Zones d'intervention : 50 km autour de Mitry-Mory</h1><p class="lead">{esc(G.ZONES_INTRO)}</p>
+<div class="ph-txt"><h1>Les communes où nous intervenons autour de Mitry-Mory</h1><p class="lead">{esc(G.ZONES_INTRO)}</p>
 <div class="cta-row">{tel_btn()}{devis_btn()}</div></div>
-<div class="zones-map">{gmap("Mitry-Mory 77290", 9, "Carte de la zone d'intervention : 50 km autour de Mitry-Mory", cls="gmap gmap-big")}</div>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 9, "Carte des communes où nous intervenons, dans un rayon de 50 km autour de Mitry-Mory", cls="gmap gmap-big")}</div>
 </div></section>
 <section class="sec sec-tight"><div class="wrap zg-grid">{zones_block(full=True)}</div></section>
 {form_section()}
 """
-    page("/zones-intervention/", "Zones d'intervention : ravalement autour de Mitry-Mory",
+    page("/zones-intervention/", "Communes où nous intervenons autour de Mitry-Mory",
          "Les 73 communes où Maison Rénovation BTP réalise ravalements de façade et travaux de toiture, à moins de 50 km de Mitry-Mory : 77, 93, 95, 94 et sud de l'Oise.",
-         body, crumbs=[("Zones d'intervention", "/zones-intervention/")], current="zones-intervention", priority="0.8", cls="p-zones")
+         body, crumbs=[("Les communes où nous intervenons", "/zones-intervention/")], current="zones-intervention", priority="0.8", cls="p-zones")
 
 
 def dir_phrase(bearing):
@@ -994,7 +993,7 @@ def build_commune(c):
 <div class="near-grid"><div><p>{near_p}</p>
 {neigh_html}</div>
 {gmap(f"{name}, {c['dept_name']}, France", 12, f"Carte de {name}")}</div>
-<p><a class="more" href="/zones-intervention/">Les 73 communes de notre zone</a></p>
+<p><a class="more" href="/zones-intervention/">Toutes les communes où nous intervenons</a></p>
 </div></section>
 {form_section(commune=name, title=f"Devis gratuit de ravalement {esc(a)}")}
 """
@@ -1004,7 +1003,7 @@ def build_commune(c):
     desc = f"Ravalement de façade {a} ({cp}) : nettoyage, enduit, peinture, fissures, meulière, isolation. Artisan à {dist} km, devis gratuit sous 48 h."
     area = {"@type": "City", "name": name, "address": {"@type": "PostalAddress", "postalCode": cp, "addressLocality": name, "addressCountry": "FR"}}
     sch = [service_schema(SV.BY_SLUG["ravalement-facade"] | {"desc": desc, "name": f"Ravalement de façade {a}"}, area=area), faq_schema(faq)]
-    page(path, title, desc, body, crumbs=[("Zones d'intervention", "/zones-intervention/"), (name, path)], schema=sch, priority="0.7", cls="p-commune")
+    page(path, title, desc, body, crumbs=[("Les communes où nous intervenons", "/zones-intervention/"), (name, path)], schema=sch, priority="0.7", cls="p-commune")
 
 
 ABOUT_FAQ = [
@@ -1038,7 +1037,7 @@ def build_about():
 <dl class="facts">
 <div><dt>Siège</dt><dd>Mitry-Mory (77290)</dd></div>
 <div><dt>Activités</dt><dd>Façade et toiture</dd></div>
-<div><dt>Zone</dt><dd>50 km, 73 communes</dd></div>
+<div><dt>Communes</dt><dd>73, dans un rayon de 50 km</dd></div>
 <div><dt>Devis</dt><dd>Gratuit, sous 48 h</dd></div>
 </dl>
 </div>
@@ -1072,8 +1071,8 @@ def build_about():
 <p class="small" style="margin-top:1rem">Et en toiture : <a href="/couverture-toiture/">couverture et charpente</a>, <a href="/demoussage-toiture/">démoussage</a>, <a href="/zinguerie-gouttieres/">zinguerie et gouttières</a>.</p></section>
 <section class="art-sec" aria-labelledby="ou"><h2 id="ou">Où nous intervenons : Mitry-Mory et 50 km autour</h2>
 <p>Dans 73 communes à moins de 50 km de Mitry-Mory, de Compans à Coulommiers.</p>
-<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte de la zone d'intervention autour de Mitry-Mory")}</div>
-<p><a class="more" href="/zones-intervention/">Toutes les zones d'intervention</a></p></section>
+<div class="zones-map">{gmap("Mitry-Mory 77290", 10, "Carte des communes où nous intervenons autour de Mitry-Mory")}</div>
+<p><a class="more" href="/zones-intervention/">Les communes où nous intervenons</a></p></section>
 </article>
 <div class="aside-col">{aside_card(head="Parlons de votre façade")}</div>
 </div>
@@ -1083,7 +1082,7 @@ def build_about():
     sch = [{"@context": "https://schema.org", "@type": "AboutPage", "url": URL + path, "name": "Qui sommes-nous ? Maison Rénovation BTP",
             "about": {"@id": ORG_ID}, "inLanguage": "fr-FR"}, faq_schema(ABOUT_FAQ)]
     page(path, "Qui sommes-nous ? Maison Rénovation BTP, Mitry-Mory",
-         "Maison Rénovation BTP, entreprise de façade et de couverture à Mitry-Mory (77) : notre façon de travailler, nos garanties, nos produits et notre zone d'intervention.",
+         "Maison Rénovation BTP, façadier et couvreur à Mitry-Mory (77) : notre façon de travailler, nos garanties, nos produits et les communes où nous intervenons.",
          body, crumbs=[("Qui sommes-nous", path)], schema=sch, current="qui-sommes-nous", priority="0.7", cls="p-about")
 
 
@@ -1148,7 +1147,7 @@ def build_404():
 <ul class="link-list">
 <li><a href="/"><span>Accueil</span></a></li><li><a href="/ravalement-facade/"><span>Ravalement de façade</span></a></li>
 <li><a href="/prix-ravalement-facade/"><span>Prix d'un ravalement</span></a></li><li><a href="/couverture-toiture/"><span>Toiture</span></a></li>
-<li><a href="/zones-intervention/"><span>Zones d'intervention</span></a></li><li><a href="/contact/"><span>Contact</span></a></li></ul>
+<li><a href="/zones-intervention/"><span>Les communes où nous intervenons</span></a></li><li><a href="/contact/"><span>Contact</span></a></li></ul>
 <div class="cta-row">{tel_btn()}</div></div></section>"""
     page("/404.html", "Page introuvable | Maison Rénovation BTP", "Cette page n'existe pas.", body, robots="noindex,follow", cls="p-404")
 
@@ -1250,7 +1249,7 @@ https://:version.:project.:subdomain.workers.dev/*
           "", "## Prestations"]
     ll += [f"- [{s['name']}]({URL}/{s['slug']}/): {SHORT[s['slug']]} ({price_label(s['slug'])})" for s in SV.SERVICES]
     ll += ["", "## Guides"] + [f"- [{g['name']}]({URL}/{g['slug']}/): {g['desc']}" for g in G.GUIDES]
-    ll += ["", "## Zones d'intervention", f"- [Toutes les communes]({URL}/zones-intervention/)"]
+    ll += ["", "## Les communes où nous intervenons", f"- [Toutes les communes]({URL}/zones-intervention/)"]
     ll += [f"- [Ravalement de façade {CM.a_(c['name'])}]({URL}/ravalement-facade-{c['slug']}/) ({c['dist_site']} km)" for c in sorted(CM.COMMUNES, key=lambda c: c["dist"])]
     ll += ["", "## Entreprise", f"- [Qui sommes-nous]({URL}/qui-sommes-nous/)", f"- [Contact et devis]({URL}/contact/)"]
     write("/llms.txt", "\n".join(ll) + "\n")

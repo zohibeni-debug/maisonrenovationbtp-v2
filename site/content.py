@@ -122,7 +122,7 @@ HOME_FAQ = [
     ("Quels travaux de façade réalisez-vous ?",
      "Le ravalement complet et chacune de ses étapes : nettoyage et démoussage, traitement des fissures, enduit neuf (monocouche, traditionnel ou à la chaux), peinture, revêtements d'imperméabilité, rejointoiement de meulière et de pierre, isolation par l'extérieur et bardage."),
     ("Dans quelles communes intervenez-vous ?",
-     "Dans un rayon de 50 km autour de Mitry-Mory : nord et ouest de la Seine-et-Marne, est de la Seine-Saint-Denis, est du Val-d'Oise, bords de Marne dans le Val-de-Marne et sud de l'Oise. La liste complète est sur la page des zones d'intervention."),
+     "Dans un rayon de 50 km autour de Mitry-Mory : nord et ouest de la Seine-et-Marne, est de la Seine-Saint-Denis, est du Val-d'Oise, bords de Marne dans le Val-de-Marne et sud de l'Oise. La liste complète est sur la page des communes où nous intervenons."),
     ("Le devis est-il gratuit ?",
      "Oui. La visite pour mesurer et diagnostiquer la façade est gratuite, et le devis détaillé poste par poste vous parvient sous 48 heures."),
     ("Faut-il une autorisation pour ravaler sa façade ?",
